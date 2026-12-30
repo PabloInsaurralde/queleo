@@ -67,7 +67,7 @@ input[type=text],input[type=email],input[type=password]{width:100%;min-height:48
 <div class="plank"></div></div>
 <div class="riser"></div>
 </header>
-<section class="band" id="edit" hidden aria-label="Puntuar libro"><div class="in"><div><h3 id="et"></h3><span id="ea"></span></div><span class="stars" id="es"></span><div class="row"><button class="main" id="enow">Lo estoy leyendo</button><label class="note" for="efin" style="align-self:center">Lo terminé el</label><input type="date" id="efin" style="min-height:44px;border:1px solid var(--line);border-radius:3px;background:#fff;padding:4px 10px"><button id="eshare">Compartir</button><button id="edel">Sacar del estante</button></div>
+<section class="band" id="edit" hidden aria-label="Puntuar libro"><div class="in"><div><h3 id="et"></h3><span id="ea"></span></div><span class="stars" id="es"></span><div class="row"><button class="main" id="enow">Lo estoy leyendo</button><label class="note" for="efin" style="align-self:center">Lo terminé el</label><input type="date" id="efin" style="min-height:44px;border:1px solid var(--line);border-radius:3px;background:#fff;padding:4px 10px"><button id="eph">Foto de la tapa</button><button id="eshare">Compartir</button><button id="edel">Sacar del estante</button></div>
 <form id="rf" hidden><label for="rnote" class="note">¿Por qué lo recomendás? (opcional)</label><input type="text" id="rnote" maxlength="300" placeholder="No lo pude soltar"><button class="main" id="rgo">Recomendar a mis amigos</button></form></div></section>
 
 <style>
@@ -91,20 +91,26 @@ article p{margin:8px 0}article .row{margin-top:12px}article em{color:var(--wine)
 <label class="sw" id="hidew" hidden><input type="checkbox" id="hide"> Mostrar a mis amigos lo que estoy leyendo</label>
 <div class="year"><h3 id="yt"></h3><div class="bar"><i id="yb"></i></div><div class="pg"><label for="goal">Mi meta del año</label><input type="number" id="goal" min="0" max="999" inputmode="numeric"> libros</div></div></div></section>
 <section class="band" data-v="mio"><div class="in">
-<h2>Tus próximos tres</h2>
+<h2 id="nt">Tus próximos tres</h2>
+<div id="hello" hidden><p style="margin-top:10px">Marcá dos o tres y te armo las primeras recomendaciones. Después las podés cambiar.</p><div class="row chips" id="first" role="group" aria-label="Qué te gusta leer"></div><div class="row" style="margin-top:22px"><button class="main" id="hgo">Ver mis recomendaciones</button><button id="hsk">No sé, sorprendeme</button></div></div>
+<div id="recbox">
 <div class="row chips" id="moods" role="group" aria-label="De qué tenés ganas"></div>
-<div id="out" aria-live="polite"></div></div></section>
+<div id="out" aria-live="polite"></div><div class="row" style="margin-top:28px"><button id="more">Mostrame otros tres</button></div></div></div></section>
 
 <style>
 .add{background:var(--green);color:#f6e9c9}.add .in{display:grid;gap:36px}@media(min-width:800px){.add .in{grid-template-columns:1fr 1fr}}
 .add h2{color:var(--gold);margin-bottom:12px}.add .note{color:#dccfa9}.add input{color:var(--ink)}.add :focus-visible{outline-color:var(--gold)}
+#mf{display:grid;gap:8px;margin-top:16px;padding:18px;background:var(--card);color:var(--ink);border-radius:3px}#mf .note{color:var(--soft)}#mf label{display:block;margin-top:4px}.mfr{display:flex;gap:16px;align-items:start}.mfr>div{flex:1}#mi{width:96px;border-radius:3px;box-shadow:0 3px 8px #0006}#mf select{width:100%;min-height:48px;font:inherit;font-size:18px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:3px;padding:6px 10px}#mgo{background:var(--wine);color:#fff3dc;border-color:var(--wine)}
 #sug{margin-top:6px}#sug button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #e2ba6255;border-radius:0;padding:10px 4px}
 .add .chips button{border-color:#e2ba6288}.add .chips button[aria-pressed=true]{background:var(--gold);color:var(--deep);border-color:var(--gold)}
 .list{list-style:none;padding:0;margin:16px 0 0}.list li{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0;flex-wrap:wrap}.list span{flex:1 1 190px}
 .fr{background:var(--card)}.fr form{display:grid;gap:8px;max-width:460px;margin-top:14px}
 </style>
 <section class="band add" data-v="mio"><div class="in">
-<div><h2>Sumá un libro</h2><div class="row chips" id="addas" role="group" aria-label="Dónde guardarlo" style="margin:0 0 12px"><button data-g="read" aria-pressed="true">Ya lo leí</button><button data-g="now" aria-pressed="false">Lo estoy leyendo</button><button data-g="want" aria-pressed="false">Quiero leerlo</button></div><label for="q" class="note">Título o autor</label><input type="text" id="q" autocomplete="off" placeholder="Rayuela, Agatha Christie…"><div id="sug"></div><p class="note" id="pmsg" role="status"></p></div>
+<div><h2>Sumá un libro</h2><div class="row chips" id="addas" role="group" aria-label="Dónde guardarlo" style="margin:0 0 12px"><button data-g="read" aria-pressed="true">Ya lo leí</button><button data-g="now" aria-pressed="false">Lo estoy leyendo</button><button data-g="want" aria-pressed="false">Quiero leerlo</button></div><label for="q" class="note">Título o autor</label><input type="text" id="q" autocomplete="off" placeholder="Rayuela, Agatha Christie…"><div id="sug"></div><p class="note" id="pmsg" role="status"></p>
+<div class="row" style="margin-top:12px"><button type="button" id="phb">Foto de la tapa</button><button type="button" id="mnb">Cargarlo a mano</button></div><input type="file" id="phf" accept="image/*" hidden>
+<form id="mf" hidden><div class="mfr"><img id="mi" alt="Tapa del libro" hidden><div><label for="mt">Título</label><input type="text" id="mt" maxlength="120" autocomplete="off"><label for="ma">Autor</label><input type="text" id="ma" maxlength="100" autocomplete="off"><button type="button" class="link" id="mswap">Intercambiar título y autor</button></div></div>
+<label for="mg">Género, para recomendarte mejor</label><select id="mg"></select><p class="note" id="ms" role="status"></p><div class="row"><button id="mgo">Agregar</button><button type="button" id="mx">Cancelar</button></div></form></div>
 <div><h2>Tus gustos</h2><div class="row chips" id="tastes"></div></div></div></section>
 <section class="band" data-v="mio"><div class="in"><h2>Quiero leer</h2><ul id="want" class="list"></ul></div></section>
 
@@ -114,7 +120,7 @@ article p{margin:8px 0}article .row{margin-top:12px}article em{color:var(--wine)
 <section class="band" data-v="amigos" hidden><div class="in">
 <div id="gate"><h2>Entrá para ver a tus amigos</h2><p style="margin:12px 0 18px" id="gmsg">Con una cuenta tu estante te sigue a cualquier dispositivo y podés compartir recomendaciones.</p><button class="main" id="ggo">Entrar o crear cuenta</button></div>
 <div id="club" hidden><div id="fr" hidden style="margin-bottom:40px"><h2>Están leyendo</h2><ul id="frl" class="list"></ul></div><h2>Recomendados</h2><p id="fe" style="margin-top:14px">Todavía no hay ninguno. Tocá un libro de tu estante y elegí Recomendar a mis amigos.</p><div id="fl"></div></div></div></section>
-<footer class="band" style="background:var(--deep);color:#dccfa9;padding-block:26px"><div class="in"><p id="foot">Tu estante se guarda en este dispositivo y navegador.</p><p>Los datos y las tapas vienen de <a href="https://openlibrary.org" style="color:var(--gold)">Open Library</a>.</p><p>Los links a tiendas son para ayudarte a conseguir los libros: no cobramos comisión.</p></div></footer>
+<footer class="band" style="background:var(--deep);color:#dccfa9;padding-block:26px"><div class="in"><p id="foot">Tu estante se guarda en este dispositivo y navegador.</p><p>Los datos y las tapas vienen de <a href="https://openlibrary.org" style="color:var(--gold)">Open Library</a> y Google Books.</p><p>Los links a tiendas son para ayudarte a conseguir los libros: no cobramos comisión.</p></div></footer>
 
 <style>
 .n{display:inline-block;min-width:24px;margin-left:8px;padding:0 6px;border-radius:12px;background:var(--wine);color:#fff3dc;font-size:16px;line-height:24px;text-align:center}
@@ -138,8 +144,8 @@ dialog form{display:grid;gap:6px;margin-top:14px}dialog .main{margin-top:12px}di
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ ]/g,'').trim();
-const T={hist:'Histórica',epoca:'Novela de época',rom:'Romance',fant:'Fantasía',juv:'Juvenil',dist:'Distopía',mist:'Policial y misterio',thri:'Suspenso',terr:'Terror',sci:'Ciencia ficción',mag:'Realismo mágico',clas:'Clásicos',arg:'Argentinos',aven:'Aventuras',osc:'Oscuros',hum:'Humor'};
-const M={corto:'Algo corto',saga:'Una saga larga',thri:'Que enganche',hum:'Reírme',osc:'Algo oscuro',rom:'Una de amor'};
+const T={hist:'Histórica',epoca:'Novela de época',rom:'Romance',fant:'Fantasía',juv:'Juvenil',dist:'Distopía',mist:'Policial y misterio',thri:'Suspenso',terr:'Terror',sci:'Ciencia ficción',mag:'Realismo mágico',clas:'Clásicos',arg:'Argentinos',aven:'Aventuras',osc:'Oscuros',hum:'Humor',hoy:'Novela actual',cuen:'Cuentos',poe:'Poesía',bio:'Vidas reales',ens:'Ciencia e ideas',bien:'Bienestar y hábitos',neg:'Dinero y trabajo',filo:'Filosofía',cris:'Fe cristiana',esp:'Espiritualidad',inf:'Para chicos'};
+const M={corto:'Algo corto',saga:'Una saga larga',thri:'Que enganche',hum:'Reírme',osc:'Algo oscuro',rom:'Una de amor',ens:'Aprender algo',bien:'Estar mejor'};
 // título | autor | etiquetas (la primera define el dibujo) | de qué va
 const C=`Los pilares de la Tierra|Ken Follett|hist aven saga|La construcción de una catedral en la Inglaterra del siglo XII, entre guerras y ambiciones.
 Un mundo sin fin|Ken Follett|hist aven saga|Kingsbridge dos siglos después, con la peste negra en camino.
@@ -206,12 +212,255 @@ El eternauta|H. G. Oesterheld y F. Solano López|sci arg aven clas|Cae una nevad
 La pregunta de sus ojos|Eduardo Sacheri|mist arg rom thri|Un empleado judicial no puede soltar un viejo crimen.
 Boquitas pintadas|Manuel Puig|rom arg epoca clas|Chismes, cartas y amores en un pueblo bonaerense.
 Los tres mosqueteros|Alexandre Dumas|aven hist clas hum|D’Artagnan llega a París y se gana tres duelos el mismo día.
-El conde de Montecristo|Alexandre Dumas|aven hist clas saga|Un preso inocente escapa, se hace rico y se venga con paciencia.`.split('\n').map(l=>{const[t,a,g,d]=l.split('|');return{t,a,g:g.split(' '),d}});
+El conde de Montecristo|Alexandre Dumas|aven hist clas saga|Un preso inocente escapa, se hace rico y se venga con paciencia.
+Hábitos atómicos|James Clear|bien neg|Cómo cambiar de a poquito, con mejoras chicas que se acumulan.
+El poder del ahora|Eckhart Tolle|bien esp|Una guía para dejar de vivir en la cabeza y volver al presente.
+Los cuatro acuerdos|Miguel Ruiz|bien esp corto|Cuatro reglas simples, de inspiración tolteca, para vivir más liviano.
+El sutil arte de que (casi todo) te importe una mierda|Mark Manson|bien hum|Autoayuda sin azúcar: elegir pocas cosas que importen de verdad.
+Tus zonas erróneas|Wayne W. Dyer|bien|Un clásico para soltar la culpa y la preocupación.
+Cómo hacer que te pasen cosas buenas|Marian Rojas Estapé|bien ens|Una psiquiatra explica qué hace el cuerpo con el estrés y cómo bajarlo.
+Encuentra tu persona vitamina|Marian Rojas Estapé|bien ens|Por qué algunos vínculos nos hacen bien y otros nos enferman.
+Ikigai|Héctor García y Francesc Miralles|bien corto|Qué hacen los japoneses que viven más de cien años.
+El camino del artista|Julia Cameron|bien|Doce semanas de ejercicios para recuperar la creatividad.
+Los dones de la imperfección|Brené Brown|bien|Dejar de perseguir la perfección y animarse a ser uno.
+Mujeres que corren con los lobos|Clarissa Pinkola Estés|bien ens cuen|Mitos y cuentos para reencontrarse con el instinto femenino.
+Los 7 hábitos de la gente altamente efectiva|Stephen R. Covey|neg bien|Un método para ordenar prioridades en el trabajo y en la vida.
+Padre rico, padre pobre|Robert T. Kiyosaki|neg|Dos maneras opuestas de pensar la plata, contadas desde la infancia.
+La psicología del dinero|Morgan Housel|neg ens|Historias cortas sobre por qué hacemos lo que hacemos con la plata.
+El hombre más rico de Babilonia|George S. Clason|neg corto clas|Parábolas antiguas sobre ahorrar e invertir.
+La vaca púrpura|Seth Godin|neg corto|Por qué ser uno más es lo más riesgoso para un negocio.
+Cómo ganar amigos e influir sobre las personas|Dale Carnegie|neg bien clas|El clásico sobre tratar bien a la gente y que te escuchen.
+Pensar rápido, pensar despacio|Daniel Kahneman|ens neg|Las dos velocidades de la mente y los errores que nos hacen cometer.
+Sapiens: De animales a dioses|Yuval Noah Harari|ens|La historia de la humanidad, desde las cavernas hasta hoy.
+El infinito en un junco|Irene Vallejo|ens|La aventura de los libros en el mundo antiguo, contada como una novela.
+Cosmos|Carl Sagan|ens clas|Un viaje por el universo y por la historia de la ciencia.
+Breve historia del tiempo|Stephen Hawking|ens|El Big Bang y los agujeros negros, explicados sin ecuaciones difíciles.
+Una breve historia de casi todo|Bill Bryson|ens hum|Cómo se descubrió lo que sabemos, con chismes de científicos.
+El mundo de Sofía|Jostein Gaarder|filo ens juv mist|Una chica recibe cartas misteriosas y aprende toda la filosofía.
+Ágilmente|Estanislao Bachrach|ens arg bien|Cómo funciona el cerebro cuando creamos, y cómo entrenarlo.
+Matemática... ¿estás ahí?|Adrián Paenza|ens arg hum|Problemas y curiosidades para amigarse con los números.
+Las venas abiertas de América Latina|Eduardo Galeano|ens clas|Cinco siglos de historia latinoamericana, contados con bronca.
+El hombre que confundió a su mujer con un sombrero|Oliver Sacks|ens bio|Un neurólogo cuenta los casos más extraños de sus pacientes.
+El hombre en busca de sentido|Viktor E. Frankl|bio bien filo corto|Un psiquiatra sobrevive a los campos nazis y descubre qué sostiene a una persona.
+Diario de Ana Frank|Ana Frank|bio clas juv|El diario de una chica escondida de los nazis en Ámsterdam.
+Open|Andre Agassi|bio|Un campeón de tenis confiesa que odiaba el tenis.
+Steve Jobs|Walter Isaacson|bio neg|El genio y el insoportable, en la misma persona.
+Mi historia|Michelle Obama|bio|De un barrio de Chicago a la Casa Blanca, contado por ella.
+Una educación|Tara Westover|bio|Creció sin escuela en una familia extrema, y llegó a doctorarse.
+Persépolis|Marjane Satrapi|bio corto|Crecer en Irán durante la revolución. Historieta autobiográfica.
+Maus|Art Spiegelman|bio hist osc|Un padre cuenta el Holocausto a su hijo. Historieta.
+Yo sé por qué canta el pájaro enjaulado|Maya Angelou|bio clas|La infancia de una escritora en el sur segregado de Estados Unidos.
+Paula|Isabel Allende|bio|Una madre le escribe la historia familiar a su hija en coma.
+El año del pensamiento mágico|Joan Didion|bio corto|Una escritora atraviesa el primer año de duelo por su marido.
+El alquimista|Paulo Coelho|esp aven corto|Un pastor cruza el desierto detrás de un sueño repetido.
+Siddhartha|Hermann Hesse|esp filo clas corto|Un joven de la India busca la paz por todos los caminos posibles.
+Cartas del diablo a su sobrino|C. S. Lewis|cris hum clas corto|Un demonio veterano le enseña a otro cómo tentar a un humano.
+Mero cristianismo|C. S. Lewis|cris ens clas|Lewis explica la fe cristiana con argumentos de todos los días.
+El regreso del hijo pródigo|Henri J. M. Nouwen|cris corto|Meditaciones de un sacerdote frente a un cuadro de Rembrandt.
+El profeta|Khalil Gibran|esp poe clas corto|Un sabio se despide de un pueblo hablando del amor, los hijos y la muerte.
+La cabaña|William Paul Young|cris hoy|Un padre destruido por una tragedia recibe una invitación imposible.
+El monje que vendió su Ferrari|Robin Sharma|esp bien neg corto|Un abogado exitoso deja todo y vuelve cambiado.
+Veinte poemas de amor y una canción desesperada|Pablo Neruda|poe clas rom corto|Los poemas de amor más leídos en español.
+Romancero gitano|Federico García Lorca|poe clas corto|Luna, cuchillos y Andalucía en dieciocho romances.
+Inventario|Mario Benedetti|poe|Poemas para enamorarse, enojarse y volver a empezar.
+Extracción de la piedra de locura|Alejandra Pizarnik|poe arg osc corto|La noche y el silencio, en una de las voces más intensas del país.
+Otras maneras de usar la boca|Rupi Kaur|poe corto|Poemas breves sobre el dolor, el amor y sanar.
+Hojas de hierba|Walt Whitman|poe clas|Un canto enorme al cuerpo, a la gente y a estar vivo.
+Ficciones|Jorge Luis Borges|cuen arg clas fant|Bibliotecas infinitas, laberintos y un hombre que recuerda todo.
+Bestiario|Julio Cortázar|cuen arg clas fant corto|Lo raro se mete en las casas sin pedir permiso.
+Los peligros de fumar en la cama|Mariana Enriquez|cuen arg terr osc corto|Fantasmas y obsesiones en barrios que conocemos.
+Cuentos de amor de locura y de muerte|Horacio Quiroga|cuen clas terr osc|La selva, la fiebre y finales que no se olvidan.
+Pájaros en la boca|Samanta Schweblin|cuen arg osc corto|Cuentos donde algo está mal y nadie lo dice.
+El llano en llamas|Juan Rulfo|cuen clas osc corto|Vidas duras en el campo mexicano, con muy pocas palabras.
+Narraciones extraordinarias|Edgar Allan Poe|cuen terr clas mist osc|Gatos, corazones y crímenes del maestro del miedo.
+Esperándolo a Tito y otros cuentos de fútbol|Eduardo Sacheri|cuen arg hum|Potreros, amigos y promesas que se cumplen.
+Manual para mujeres de la limpieza|Lucia Berlin|cuen hoy|Lavanderías, hospitales y trabajos mal pagos, con humor y ternura.
+Las cosas que perdimos en el fuego|Mariana Enriquez|cuen arg terr osc corto|Terror en una Argentina muy reconocible.
+31 días para enamorarte|Sophie Jomain|rom juv hoy|Dos desconocidos se escriben una carta por día durante un mes.
+Bajo la misma estrella|John Green|juv rom hoy|Dos adolescentes con cáncer se enamoran sin perder el humor.
+Romper el círculo|Colleen Hoover|rom hoy|Una mujer se enamora de alguien que le recuerda lo que juró evitar.
+Verity|Colleen Hoover|thri rom osc hoy|Una escritora encuentra un manuscrito que nadie debía leer.
+Los siete maridos de Evelyn Hugo|Taylor Jenkins Reid|rom hoy|Una estrella de Hollywood cuenta por fin a quién amó de verdad.
+Todos en esta familia han matado a alguien|Benjamin Stevenson|mist hum hoy|Una reunión familiar en la nieve termina con un cadáver.
+Yo antes de ti|Jojo Moyes|rom hoy|Una chica sin rumbo cuida a un hombre que perdió las ganas de vivir.
+Gente normal|Sally Rooney|rom hoy|Dos chicos irlandeses se buscan y se desencuentran durante años.
+Un cuento perfecto|Elísabet Benavent|rom hoy hum|Una heredera que huye de su boda se cruza con un camarero.
+Culpa mía|Mercedes Ron|rom juv saga hoy|Dos hermanastros que se odian, y no tanto.
+A todos los chicos de los que me enamoré|Jenny Han|rom juv saga hum|Las cartas de amor secretas de Lara Jean llegan a destino.
+Boulevard|Flor M. Salvador|rom juv hoy|Un amor adolescente, intenso y triste.
+Heartstopper 1. Dos chicos juntos|Alice Oseman|rom juv corto saga|Charlie y Nick se sientan juntos en clase. Historieta.
+El día que se perdió la cordura|Javier Castillo|thri osc saga|Un hombre camina desnudo por Boston con una cabeza en la mano.
+La chica del tren|Paula Hawkins|thri mist hoy|Una mujer ve algo desde la ventanilla y nadie le cree.
+La asistenta|Freida McFadden|thri osc saga hoy|Consigue trabajo en una casa perfecta, con una puerta que cierra de afuera.
+La verdad sobre el caso Harry Quebert|Joël Dicker|mist thri hoy saga|Un escritor investiga un crimen para salvar a su maestro.
+El silencio de los corderos|Thomas Harris|thri osc saga|Una estudiante del FBI le pide ayuda a un asesino brillante.
+El club del crimen de los jueves|Richard Osman|mist hum saga hoy|Cuatro jubilados resuelven casos viejos, hasta que aparece uno nuevo.
+El guardián invisible|Dolores Redondo|mist thri osc saga|Una inspectora vuelve a su valle del norte de España por unos crímenes.
+Estudio en escarlata|Arthur Conan Doyle|mist clas corto saga|Watson conoce a Sherlock Holmes, y a su primer caso.
+Las viudas de los jueves|Claudia Piñeiro|mist arg thri hoy|Tres muertos en la pileta de un country impecable.
+Betibú|Claudia Piñeiro|mist arg thri hoy|Una escritora cubre un crimen en un barrio cerrado.
+Tesis sobre un homicidio|Diego Paszkowski|thri arg mist corto|Un profesor de derecho sospecha de su mejor alumno.
+Plata quemada|Ricardo Piglia|thri arg osc|Un robo real en 1965 y una banda que no se entrega.
+El resplandor|Stephen King|terr osc|Una familia cuida un hotel vacío durante el invierno.
+Misery|Stephen King|terr thri osc|Un escritor accidentado cae en manos de su fan número uno.
+Cementerio de animales|Stephen King|terr osc|Detrás de la casa hay un lugar del que las cosas vuelven.
+La maldición de Hill House|Shirley Jackson|terr clas osc|Cuatro personas pasan unos días en una casa que las observa.
+Soy leyenda|Richard Matheson|terr sci corto clas|El último hombre vivo, rodeado de vampiros.
+Distancia de rescate|Samanta Schweblin|terr arg osc corto|Una madre, un pueblo y algo invisible en el campo.
+Cadáver exquisito|Agustina Bazterrica|dist arg osc terr|Un mundo donde ya no hay animales, pero sí frigoríficos.
+Ensayo sobre la ceguera|José Saramago|dist osc clas|Una epidemia deja ciega a una ciudad entera.
+La carretera|Cormac McCarthy|dist osc corto|Un padre y su hijo caminan por un mundo quemado.
+Estación Once|Emily St. John Mandel|dist sci hoy|Una compañía de teatro recorre lo que quedó después de la pandemia.
+Klara y el Sol|Kazuo Ishiguro|sci hoy|Una amiga artificial observa a los humanos con ternura.
+El marciano|Andy Weir|sci aven hum|Un astronauta abandonado en Marte cultiva papas para sobrevivir.
+El problema de los tres cuerpos|Cixin Liu|sci thri saga|China manda un mensaje al espacio, y alguien contesta.
+Fundación|Isaac Asimov|sci clas saga|Un matemático predice la caída del Imperio y prepara un plan.
+Crónicas marcianas|Ray Bradbury|sci clas cuen|Los humanos llegan a Marte y llevan todos sus problemas.
+¿Sueñan los androides con ovejas eléctricas?|Philip K. Dick|sci clas dist|Un cazador de androides empieza a dudar de quién es humano.
+La comunidad del anillo|J. R. R. Tolkien|fant aven clas saga|Un anillo, nueve compañeros y un viaje sin garantías.
+Juego de tronos|George R. R. Martin|fant osc saga|Familias que pelean por un trono mientras algo despierta en el norte.
+Una corte de rosas y espinas|Sarah J. Maas|fant rom saga|Una cazadora paga una muerte viviendo entre seres mágicos.
+Alas de sangre|Rebecca Yarros|fant rom saga aven|Una academia de jinetes de dragones donde fallar es morir.
+Trono de cristal|Sarah J. Maas|fant juv aven saga|Una asesina compite por su libertad en el palacio.
+El imperio final|Brandon Sanderson|fant aven saga|Una banda planea robarle a un tirano inmortal.
+La vida invisible de Addie LaRue|V. E. Schwab|fant rom hist|Hace un pacto para vivir para siempre, y todos la olvidan.
+El castillo ambulante|Diana Wynne Jones|fant juv hum rom|Una chica convertida en anciana se muda con un mago vanidoso.
+Los días del venado|Liliana Bodoc|fant arg aven saga|Los pueblos de las Tierras Fértiles esperan lo que viene del mar.
+Eragon|Christopher Paolini|fant juv aven saga|Un chico encuentra una piedra azul que resulta ser un huevo de dragón.
+La biblioteca de la medianoche|Matt Haig|hoy fant bien|Entre la vida y la muerte, una mujer prueba las vidas que no vivió.
+Un hombre llamado Ove|Fredrik Backman|hoy hum|Un viejo cascarrabias recibe vecinos nuevos y muy inoportunos.
+La elegancia del erizo|Muriel Barbery|hoy hum|Una portera esconde que es la más culta del edificio.
+Tokio blues|Haruki Murakami|hoy rom osc|Un estudiante, dos amores y una pérdida en el Japón de los sesenta.
+Tan poca vida|Hanya Yanagihara|hoy osc|Cuatro amigos en Nueva York, y uno con un pasado insoportable.
+Cometas en el cielo|Khaled Hosseini|hoy hist|Dos amigos en Kabul y una traición que tarda años en repararse.
+Mil soles espléndidos|Khaled Hosseini|hoy hist|Dos mujeres afganas se vuelven familia en medio de la guerra.
+Las malas|Camila Sosa Villada|hoy arg bio corto|Una familia de travestis en un parque de Córdoba.
+La uruguaya|Pedro Mairal|hoy arg hum corto|Un escritor cruza a Montevideo por un día que sale mal.
+Catedrales|Claudia Piñeiro|hoy arg mist|Treinta años después, una familia enfrenta la muerte de una hija.
+Lecciones de química|Bonnie Garmus|hoy hum hist|Una química de los sesenta termina enseñando cocina en la tele.
+Patria|Fernando Aramburu|hoy hist|Dos familias amigas quedan de lados opuestos por ETA.
+El jilguero|Donna Tartt|hoy|Un chico sobrevive a una explosión y se lleva un cuadro.
+Matar a un ruiseñor|Harper Lee|clas hist|Una nena ve a su padre defender a un inocente en el sur racista.
+El guardián entre el centeno|J. D. Salinger|clas juv corto|Holden deja el colegio y deambula, enojado, por Nueva York.
+El gran Gatsby|F. Scott Fitzgerald|clas rom corto|Un millonario da fiestas enormes para una sola persona.
+Crimen y castigo|Fiódor Dostoievski|clas osc|Un estudiante mata, y después tiene que vivir con eso.
+Anna Karénina|León Tolstói|clas rom epoca|Una mujer casada se enamora en la Rusia de los zares.
+Madame Bovary|Gustave Flaubert|clas rom epoca|Emma quiere vivir como en las novelas, y se endeuda.
+La metamorfosis|Franz Kafka|clas osc corto|Gregor se despierta convertido en un bicho.
+El extranjero|Albert Camus|clas osc corto|Un hombre que no finge lo que no siente es juzgado por eso.
+El retrato de Dorian Gray|Oscar Wilde|clas osc epoca|Él no envejece; su retrato, sí.
+Don Quijote de la Mancha|Miguel de Cervantes|clas aven hum|Un lector fanático sale a los caminos a ser caballero.
+Mujercitas|Louisa May Alcott|clas epoca juv|Cuatro hermanas crecen mientras el padre está en la guerra.
+Rayuela|Julio Cortázar|clas arg rom|La Maga, París y una novela que se puede leer en otro orden.
+Martín Fierro|José Hernández|clas arg poe|El gaucho perseguido cuenta su historia en versos.
+Pedro Páramo|Juan Rulfo|clas mag osc corto|Un hijo busca a su padre en un pueblo lleno de murmullos.
+Crónica de una muerte anunciada|Gabriel García Márquez|clas mag corto mist|Todo el pueblo sabe que lo van a matar, menos él.
+La ladrona de libros|Markus Zusak|hist juv osc|La Muerte cuenta la vida de una nena en la Alemania nazi.
+El niño con el pijama de rayas|John Boyne|hist juv corto osc|Dos chicos se hacen amigos a través de un alambrado.
+El ruiseñor|Kristin Hannah|hist rom|Dos hermanas resisten, cada una a su modo, en la Francia ocupada.
+La luz que no puedes ver|Anthony Doerr|hist|Una chica ciega y un soldado alemán se cruzan en la guerra.
+Sinuhé, el egipcio|Mika Waltari|hist aven clas|Un médico recorre el mundo antiguo y cae en desgracia.
+Memorias de Adriano|Marguerite Yourcenar|hist clas|Un emperador romano hace balance de su vida.
+La hija de la española|Karina Sainz Borgo|hoy osc corto|Una mujer sobrevive como puede en una Caracas que se derrumba.
+La isla del tesoro|Robert Louis Stevenson|aven clas juv|Un mapa, un barco y un pirata muy simpático.
+La vuelta al mundo en ochenta días|Jules Verne|aven clas hum|Una apuesta de caballeros y una carrera contra el reloj.
+Hacia rutas salvajes|Jon Krakauer|aven bio|Un joven regala todo y se va solo a Alaska.
+Mal de altura|Jon Krakauer|aven bio thri|La temporada trágica del Everest, contada por uno que estaba ahí.
+El principito|Antoine de Saint-Exupéry|inf clas corto fant|Un aviador perdido y un nene que viene de otro planeta.
+Charlie y la fábrica de chocolate|Roald Dahl|inf clas hum fant|Cinco entradas doradas y una fábrica muy rara.
+Matilda|Roald Dahl|inf hum fant|Una nena lectora se enfrenta a una directora terrible.
+Las brujas|Roald Dahl|inf hum terr|Las brujas existen, usan guantes y odian a los chicos.
+Diario de Greg|Jeff Kinney|inf hum corto saga|La secundaria según un chico bastante vago, con dibujos.
+Cuentos de la selva|Horacio Quiroga|inf cuen clas aven|Animales de Misiones que ayudan, pelean y hacen trampa.
+Alicia en el País de las Maravillas|Lewis Carroll|inf clas fant hum|Una nena cae por un pozo donde nada tiene lógica.
+Momo|Michael Ende|inf fant juv|Unos hombres grises roban el tiempo, y una nena se da cuenta.
+Wonder. La lección de August|R. J. Palacio|inf juv hoy|Un chico con un rostro distinto empieza la escuela.
+Dailan Kifki|María Elena Walsh|inf arg hum clas|Alguien deja un elefante en la puerta de una casa.
+Toda Mafalda|Quino|hum arg clas|La nena que odia la sopa y pregunta lo que nadie quiere contestar.
+La conjura de los necios|John Kennedy Toole|hum clas|Un grandulón insoportable sale a buscar trabajo.
+Sin noticias de Gurb|Eduardo Mendoza|hum sci corto|Un extraterrestre pierde a su compañero en Barcelona.
+¡Guardias! ¡Guardias!|Terry Pratchett|hum fant saga|Un dragón ataca la ciudad y solo está la guardia más inútil.
+El abuelo que saltó por la ventana y se largó|Jonas Jonasson|hum aven hoy|Cumple cien años y se escapa en pantuflas.
+Manual de Epicteto|Epicteto|filo clas corto bien|Un antiguo esclavo enseña a separar lo que depende de uno de lo que no.
+Cartas a Lucilio|Séneca|filo clas bien|Cartas a un amigo sobre el tiempo, el miedo, la amistad y cómo vivir.
+Sobre la brevedad de la vida|Séneca|filo clas corto bien|La vida no es corta, dice Séneca: la desperdiciamos.
+Meditaciones|Marco Aurelio|filo clas bien corto|Las notas privadas de un emperador que intentaba ser mejor persona.
+Cómo ser un estoico|Massimo Pigliucci|filo bien|Un filósofo de hoy conversa con Epicteto y prueba sus ideas en la vida diaria.
+Mi cuaderno estoico|Massimo Pigliucci y Gregory Lopez|filo bien|Ejercicios semanales para practicar el estoicismo durante un año.
+Diario para estoicos|Ryan Holiday|filo bien|Una reflexión estoica para cada día del año.
+El obstáculo es el camino|Ryan Holiday|filo bien neg|Cómo convertir los problemas en ventaja, con ejemplos de la historia.
+La quietud es la clave|Ryan Holiday|filo bien|Bajar un cambio para pensar con claridad.
+El pequeño libro del estoicismo|Jonas Salzgeber|filo bien|Los estoicos explicados fácil, con prácticas para todos los días.
+Ética para Amador|Fernando Savater|filo juv corto|Un padre le explica a su hijo adolescente cómo elegir bien.
+Apología de Sócrates|Platón|filo clas corto|Sócrates se defiende en el juicio que le va a costar la vida.
+Ética a Nicómaco|Aristóteles|filo clas|Qué es una buena vida, según Aristóteles: hábitos, amistad y término medio.
+El arte de amar|Erich Fromm|filo bien corto|El amor no como suerte, sino como algo que se aprende y se practica.
+El arte de la guerra|Sun Tzu|filo clas corto neg|Estrategia china antigua: la mejor batalla es la que no se pelea.
+La sociedad del cansancio|Byung-Chul Han|filo ens corto|Por qué vivimos agotados aunque nadie nos obligue.
+Así habló Zaratustra|Friedrich Nietzsche|filo clas|Un sabio baja de la montaña a sacudir todas las certezas.
+El mito de Sísifo|Albert Camus|filo clas corto|Si la vida no trae un sentido, ¿cómo se vive igual, y con ganas?
+Las consolaciones de la filosofía|Alain de Botton|filo bien hum|Seis filósofos para problemas de todos los días, del amor a la plata.
+Amor redentor|Francine Rivers|cris rom epoca hist|En la California de la fiebre del oro, un hombre de fe ama a una mujer herida.
+Una voz en el viento|Francine Rivers|cris hist rom saga|Hadasa, una joven esclava, sostiene su fe en la Roma del siglo I.
+El hilo escarlata|Francine Rivers|cris rom hist|Una mujer de hoy encuentra el diario de una pionera y se reconoce en ella.
+Un linaje de gracia|Francine Rivers|cris hist|Cinco mujeres de la Biblia, contadas como novelas cortas.
+El amor llega suavemente|Janette Oke|cris rom epoca saga|Una viuda joven acepta un matrimonio de conveniencia en la frontera del Oeste.
+Ben-Hur|Lewis Wallace|cris hist aven clas|Un príncipe judío traicionado busca venganza en tiempos de Jesús.
+Quo vadis?|Henryk Sienkiewicz|cris hist rom clas|Un romano se enamora de una cristiana en la época de Nerón.
+Las llaves del reino|A. J. Cronin|cris clas hist|La vida de un sacerdote humilde, misionero en China.
+Gilead|Marilynne Robinson|cris hoy|Un pastor anciano le escribe una carta a su hijo de siete años.
+En sus pasos|Charles M. Sheldon|cris clas|Un pueblo se propone preguntarse, un año entero, qué haría Jesús.
+El progreso del peregrino|John Bunyan|cris clas aven|Un hombre llamado Cristiano camina hacia la Ciudad Celestial.
+Una vida con propósito|Rick Warren|cris bien|Cuarenta días para pensar, desde la fe, para qué estamos acá.
+El refugio secreto|Corrie ten Boom|cris bio hist|Una familia holandesa esconde judíos de los nazis, y paga por eso.
+El caso de Cristo|Lee Strobel|cris ens|Un periodista escéptico investiga a Jesús como si fuera una nota.
+Confesiones|San Agustín|cris clas filo bio|Un hombre inquieto cuenta su vida y su camino hacia Dios.
+La imitación de Cristo|Tomás de Kempis|cris clas corto|Consejos breves de vida espiritual, leídos desde hace siglos.
+Historia de un alma|Santa Teresa de Lisieux|cris bio clas|La autobiografía de Teresita y su camino de las cosas pequeñas.
+Emma|Jane Austen|epoca rom clas hum|Una chica rica juega a ser casamentera, y le sale todo al revés.
+Sentido y sensibilidad|Jane Austen|epoca rom clas|Dos hermanas muy distintas aprenden a querer sin perderse.
+Mansfield Park|Jane Austen|epoca rom clas|La sobrina pobre de una casa rica ve todo lo que los demás esconden.
+La abadía de Northanger|Jane Austen|epoca rom clas hum corto|Una lectora de novelas de terror ve misterios por todos lados.
+La inquilina de Wildfell Hall|Anne Brontë|epoca rom clas|Una mujer con un hijo y un secreto alquila una casa apartada.
+Agnes Grey|Anne Brontë|epoca rom clas corto|Una institutriz, chicos imposibles y un amor discreto.
+Lejos del mundanal ruido|Thomas Hardy|epoca rom clas|Una mujer dueña de su granja, y tres hombres muy distintos.
+Tess, la de los d’Urberville|Thomas Hardy|epoca rom clas osc|Una chica de campo paga caro los errores de otros.
+Middlemarch|George Eliot|epoca clas rom|Matrimonios, ambiciones y chismes en un pueblo inglés.
+Retrato de una dama|Henry James|epoca clas rom|Una joven independiente hereda una fortuna, y aparecen los interesados.
+Una habitación con vistas|E. M. Forster|epoca rom clas hum corto|Un viaje a Florencia desacomoda a una chica muy correcta.
+Grandes esperanzas|Charles Dickens|epoca clas|Un huérfano recibe una fortuna de alguien que no imagina.
+La dama de blanco|Wilkie Collins|epoca mist clas thri|Una mujer misteriosa en un camino, de noche, y una herencia en juego.
+El vizconde que me amó|Julia Quinn|epoca rom hum saga|El soltero más codiciado choca con la hermana de su candidata.
+El jardín secreto|Frances Hodgson Burnett|epoca juv clas inf|Una nena sola encuentra la llave de un jardín cerrado hace años.
+La maestra de la laguna|Gloria V. Casañas|epoca rom hist arg|Una maestra norteamericana llega a la pampa argentina del siglo XIX.
+Marlene|Florencia Bonelli|epoca rom hist arg|Amor y secretos en la Buenos Aires de principios del siglo XX.
+La sal de la tierra|Daniel Wolf|hist aven saga rom|Un joven mercader de sal desafía a los poderosos de su ciudad en el siglo XII.
+La luz de la tierra|Daniel Wolf|hist aven saga|La familia Fleury sigue peleando por la libertad de su ciudad medieval.
+El invierno del mundo|Ken Follett|hist saga rom|Los hijos de La caída de los gigantes, frente al nazismo y la Segunda Guerra.
+Una columna de fuego|Ken Follett|hist aven saga|Kingsbridge en el siglo XVI: espías, religión y la corte de Isabel I.
+Las tinieblas y el alba|Ken Follett|hist aven saga|Cómo nació Kingsbridge, antes de Los pilares de la Tierra.
+La mano de Fátima|Ildefonso Falcones|hist aven rom|Un joven morisco queda entre dos religiones en la Andalucía del siglo XVI.
+Los herederos de la tierra|Ildefonso Falcones|hist aven saga|Vuelve la Barcelona de La catedral del mar, una generación después.
+Chamán|Noah Gordon|hist aven saga|Los descendientes de El médico, en los Estados Unidos del siglo XIX.
+El último judío|Noah Gordon|hist aven|Un muchacho escapa solo por la España de la expulsión de 1492.
+Yo, Julia|Santiago Posteguillo|hist saga|Julia Domna se abre paso hasta lo más alto de Roma.
+Aníbal|Gisbert Haefs|hist aven|El gran enemigo de Roma, contado por un amigo mercader.`.split('\n').map(l=>{const[t,a,g,d]=l.split('|');return{t,a,g:g.split(' '),d}});
 const freq={};C.forEach(b=>b.g.forEach(g=>freq[g]=(freq[g]||0)+1));
 const find=t=>{const n=norm(t);return C.find(b=>norm(b.t)===n)};
 
 const P=[['#7a1f2b','#f0cf86','#e2ba62'],['#1b4a39','#f0cf86','#e2ba62'],['#26304f','#f0cf86','#d9b05c'],['#5b3a1e','#f3d79a','#e2ba62'],['#e7d5ad','#4a1a14','#7a1f2b'],['#43233f','#f0cf86','#d9b05c'],['#2b2a26','#f0cf86','#c99a4a']];
-const D={hist:c=>`<path d="M22 150V95a28 28 0 0 1 56 0v55zM36 150V98a14 14 0 0 1 28 0v52z" fill="${c}" fill-rule="evenodd"/><path d="M10 78h80v5H10z" fill="${c}"/>`,
+const D={hoy:c=>`<path d="M24 74h44v30a20 20 0 0 1-20 20h-4a20 20 0 0 1-20-20z" fill="${c}"/><path d="M68 82h6a9 9 0 0 1 0 20h-8" fill="none" stroke="${c}" stroke-width="5"/><path d="M36 66q-5-7 0-13M50 66q-5-7 0-13" fill="none" stroke="${c}" stroke-width="4"/>`,
+cuen:c=>`<path d="M18 66q18-8 32 4v54q-14-10-32-4zM82 66q-18-8-32 4v54q14-10 32-4z" fill="${c}"/><path d="M50 70v54" stroke="#0006" stroke-width="2"/>`,
+poe:c=>`<path d="M78 54Q36 58 32 104l-8 22 5 1 8-18q38-2 41-55z" fill="${c}"/>`,
+bio:c=>`<circle cx="50" cy="74" r="16" fill="${c}"/><path d="M20 128q2-32 30-32t30 32z" fill="${c}"/>`,
+ens:c=>`<path d="M50 54a24 24 0 0 0-13 44v10h26V98a24 24 0 0 0-13-44zM39 113h22v5H39zM43 122h14v5H43z" fill="${c}"/>`,
+bien:c=>`<circle cx="50" cy="92" r="16" fill="${c}"/>${[0,45,90,135,180,225,270,315].map(r=>`<path d="M47 58h6v11h-6z" fill="${c}" transform="rotate(${r} 50 92)"/>`).join('')}`,
+neg:c=>[122,109,96,83].map(y=>`<rect x="24" y="${y}" width="52" height="10" rx="5" fill="${c}"/>`).join(''),
+esp:c=>`<path d="M42 80h16v48H42z" fill="${c}"/><path d="M50 50q14 16 0 27-14-11 0-27z" fill="${c}"/>`,
+filo:c=>`<path d="M24 58h52v9H24zM28 121h44v9H28zM32 70h7v48h-7zM46.500 70h7v48h-7zM61 70h7v48h-7z" fill="${c}"/>`,
+cris:c=>`<path d="M45 52h10v22h19v10H55v44H45V84H26V74h19z" fill="${c}"/>`,
+inf:c=>`<path d="M50 52 76 82 50 112 24 82z" fill="${c}"/><path d="M50 112q12 9 0 17t4 14" fill="none" stroke="${c}" stroke-width="4"/>`,
+hist:c=>`<path d="M22 150V95a28 28 0 0 1 56 0v55zM36 150V98a14 14 0 0 1 28 0v52z" fill="${c}" fill-rule="evenodd"/><path d="M10 78h80v5H10z" fill="${c}"/>`,
 epoca:c=>`<ellipse cx="50" cy="93" rx="27" ry="34" fill="none" stroke="${c}" stroke-width="5"/><path d="M50 118V92" stroke="${c}" stroke-width="4"/><circle cx="50" cy="82" r="12" fill="${c}"/><path d="M50 108q12-12 14 0-8 6-14 0M50 112q-12-12-14 0 8 6 14 0" fill="${c}"/>`,
 rom:c=>`<path d="M50 122C10 96 20 66 38 68q9 1 12 11 3-10 12-11c18-2 28 28-12 54z" fill="${c}"/>`,
 fant:c=>`<path d="M0 150V120l24-30 18 20 20-34 38 48v26z" fill="${c}"/><path d="M80 58a13 13 0 1 0 8 22 15 15 0 0 1-8-22z" fill="${c}"/>`,
@@ -226,18 +475,23 @@ aven:c=>`<path d="M20 108h60l-10 18H30zM48 62h4v44h-4zM55 66l22 36H55zM45 74v28H
 // Tapas y buscador: Open Library. covs recuerda el número de tapa de cada libro (0 = no tiene)
 const ck=b=>norm(b.t)+'|'+norm(b.a),OL='https://openlibrary.org/search.json?lang=es&fields=key,title,author_name,cover_i,subject,editions,editions.title,editions.cover_i&';
 let covs={};try{covs=JSON.parse(localStorage.getItem('queleo-tapas2'))||{}}catch{}
-const setCov=(k,n)=>{covs[k]=+n||0;try{localStorage.setItem('queleo-tapas2',JSON.stringify(covs))}catch{}};
-const pic=n=>`<img src="https://covers.openlibrary.org/b/id/${+n}-M.jpg?default=false" alt="">`;
+const setCov=(k,n)=>{covs[k]=/^g:[\w-]+$/.test(n)?n:+n||0;try{localStorage.setItem('queleo-tapas2',JSON.stringify(covs))}catch{}};
+const pic=n=>`<img src="${/^g:/.test(n)?`https://books.google.com/books/content?id=${encodeURIComponent(n.slice(2))}&printsec=frontcover&img=1&zoom=1`:`https://covers.openlibrary.org/b/id/${+n}-M.jpg?default=false`}" alt="">`;
+// Google Books: segundo buscador. Funciona solo si config.js trae una clave de Google
+const google=async(q,n)=>{const key=window.QUELEO?.google;if(!key)return[];
+ const r=await fetch('https://www.googleapis.com/books/v1/volumes?printType=books&langRestrict=es&country=AR&maxResults='+n+'&fields=items(id,volumeInfo(title,authors,categories,imageLinks/thumbnail))&key='+encodeURIComponent(key)+'&q='+encodeURIComponent(q));if(!r.ok)throw 0;
+ return((await r.json()).items||[]).map(({id,volumeInfo:v={}})=>({t:String(v.title||''),a:String(v.authors?.[0]||''),sub:(v.categories||[]).join(' ; '),cov:v.imageLinks?'g:'+id:0}))};
 const queue=new Map;let busy=false;
 const pump=async()=>{if(busy)return;busy=true;for(const[k,b]of queue){queue.delete(k);if(k in covs)continue;
  try{const r=await fetch(OL+'limit=3&q='+encodeURIComponent((b.t+' '+b.a).replace(/\(.*?\)|[^\p{L}\p{N} ]/gu,' ')+' language:spa'));if(!r.ok)break;
   const last=norm(b.a).split(' ').pop(),d=((await r.json()).docs||[]).find(d=>(d.author_name||[]).some(a=>norm(a).includes(last)));
-  setCov(k,d?.editions?.docs?.[0]?.cover_i);
+  let n=d?.editions?.docs?.[0]?.cover_i;if(!n&&!find(b.t))try{n=(await google(b.t+' '+b.a,3)).find(x=>x.cov&&norm(x.a).includes(last))?.cov}catch{}
+  setCov(k,n);
   if(covs[k])document.querySelectorAll('.cover').forEach(e=>{if(e.dataset.c===k&&!e.querySelector('img'))e.insertAdjacentHTML('beforeend',pic(covs[k]))})}catch{break}}
  queue.clear();busy=false};
 const look=b=>{const s=norm(b.t);let h=7;for(const c of s)h=(h*31+c.charCodeAt())>>>0;return{h,p:P[h%P.length],g:(b.g||[]).find(x=>D[x])||'aven'}};
 const spine=b=>{const{h,p}=look(b);return`<i style="background:${p[0]};color:${p[1]};border-color:${p[2]};width:${(b.t.length>14?52:40)+h%11}px;height:${(b.t.length>14?172:158)+(h>>4)%20}px"><b class="${b.t.length>26?'two sm':b.t.length>14?'two':''}">${esc(b.t)}</b><small>${b.s?b.s+'★':'☆'}</small></i>`};
-const cover=b=>{const key=ck(b);if(!(key in covs)&&b.a){queue.set(key,b);setTimeout(pump)}const s=norm(b.t);let h=7;for(const c of s)h=(h*31+c.charCodeAt())>>>0;const p=P[h%P.length],g=(b.g||[]).find(x=>D[x])||'aven',long=b.t.length>26;return`<span class="cover" data-c="${esc(key)}" style="background:${p[0]};color:${p[1]}"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g transform="translate(25 30) scale(.5)">${D[g](p[2])}</g><path d="M0 0h7v150H0z" fill="#0003"/><path d="M11 6h83v138H11zM14 9h77v132H14z" fill="none" stroke="${p[2]}" stroke-width=".9"/></svg><b${long?' style="font-size:14px"':''}>${esc(b.t)}</b><i>${esc(b.a)}</i>${covs[key]?pic(covs[key]):''}</span>`};
+const cover=b=>{const key=ck(b);if(!(key in covs)&&b.a&&!b.img){queue.set(key,b);setTimeout(pump)}const s=norm(b.t);let h=7;for(const c of s)h=(h*31+c.charCodeAt())>>>0;const p=P[h%P.length],g=(b.g||[]).find(x=>D[x])||'aven',long=b.t.length>26;return`<span class="cover" data-c="${esc(key)}" style="background:${p[0]};color:${p[1]}"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g transform="translate(25 30) scale(.5)">${D[g](p[2])}</g><path d="M0 0h7v150H0z" fill="#0003"/><path d="M11 6h83v138H11zM14 9h77v132H14z" fill="none" stroke="${p[2]}" stroke-width=".9"/></svg><b${long?' style="font-size:14px"':''}>${esc(b.t)}</b><i>${esc(b.a)}</i>${okImg(b.img)?`<img src="${b.img}" alt="">`:covs[key]?pic(covs[key]):''}</span>`};
 
 // Pared de libros viejos al fondo de la vidriera
 {let r=7,x,o='';const rnd=()=>(r=(r*16807)%2147483647)/2147483647,cs=['#6b2a22','#23483a','#5a3a1c','#2c3350','#7a5a2a','#4a1e2c','#3c2a18'];
@@ -245,7 +499,10 @@ const cover=b=>{const key=ck(b);if(!(key in covs)&&b.a){queue.set(key,b);setTime
  $('win').style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="330" viewBox="0 0 600 330">${o}</svg>`)}")`}
 
 const KEY='queleo1',blank=()=>({id:'yo',books:[],reading:[],tastes:[],want:[],no:[],goals:{},hide:false}),fit=r=>({...blank(),...r,id:'yo'}),copy=x=>JSON.parse(JSON.stringify(x));
-const START=['Harry Potter y la piedra filosofal','Cien años de soledad','Orgullo y prejuicio','Los juegos del hambre','1984','Los pilares de la Tierra','It','El código Da Vinci'];
+// azar: propio de cada dispositivo, para que dos personas nuevas no vean lo mismo
+let SEED=0;try{SEED=+localStorage.getItem('queleo-azar')||0;if(!SEED)localStorage.setItem('queleo-azar',SEED=1+Math.random()*1e9|0)}catch{}SEED=SEED||1+Math.random()*1e9|0;
+const luck=t=>{let h=SEED;for(const c of t)h=Math.imul(h^c.charCodeAt(),16777619)>>>0;h^=h>>>13;return(Math.imul(h,2654435761)>>>0)/4294967296};
+let intro=false,introDone=false,seen=new Set;
 // R: el estante. owner: de qué cuenta es la copia de este dispositivo. pend: hay cambios sin subir.
 let R=blank(),owner='',pend=false,view='mio',sel=null,mood='',sb=null,uid='',nick='',recsDb=[],nowDb=[],links=[],names={},undo=null,tt,timer,ready=false;
 try{const s=JSON.parse(localStorage.getItem(KEY)),r=Array.isArray(s?.R)?s.R.find(x=>x.id==='yo'):s?.R;if(r?.books)R=fit(r);owner=s?.owner||'';pend=!!s?.pend}catch{}
@@ -261,8 +518,17 @@ const taken=r=>new Set([...r.books,...r.reading,...r.want,...r.no].map(b=>norm(b
 const quick=r=>{const w={},auth={};r.tastes.forEach(g=>w[g]=(w[g]||0)+3);
  r.books.forEach(b=>{const v=b.s?b.s-2.5:.3;(b.g||[]).forEach(g=>w[g]=(w[g]||0)+v);auth[b.a]=(auth[b.a]||0)+v});
  r.no.forEach(b=>(b.g||[]).forEach(g=>w[g]=(w[g]||0)-.5));
- const no=taken(r),used=new Set;
- return C.filter(b=>!no.has(norm(b.t))).map(b=>{let s=0;b.g.forEach(g=>s+=(w[g]||0)/Math.sqrt(freq[g]));s=s/Math.sqrt(b.g.length)+(auth[b.a]||0)*.25+(mood&&b.g.includes(mood)?20:0);return{b,s}}).sort((x,y)=>y.s-x.s).filter(({b})=>!used.has(b.a)&&used.add(b.a)).slice(0,3).map(({b})=>({...b,why:why(r,b)}))};
+ const no=taken(r),val=b=>b.g.reduce((s,g)=>s+(w[g]||0)/Math.sqrt(freq[g]),0)/Math.sqrt(b.g.length)+(auth[b.a]||0)*.25+(mood&&b.g.includes(mood)?20:0);
+ let all=C.filter(b=>!no.has(norm(b.t))).map(b=>({b,s:val(b)}));
+ if(all.filter(x=>!seen.has(x.b.t)&&(!mood||x.b.g.includes(mood))).length<3)seen.clear();else all=all.filter(x=>!seen.has(x.b.t));
+ // Un poco de azar, y que los tres no sean todos del mismo palo
+ const top=Math.max(.3,...all.map(x=>x.s-(mood&&x.b.g.includes(mood)?20:0)));all.forEach(x=>x.s+=luck(x.b.t)*top*.3);
+ const out=[];while(out.length<3&&all.length){const x=all.reduce((p,q)=>q.s>p.s?q:p);out.push(x.b);all=all.filter(y=>y.b.a!==x.b.a);all.forEach(y=>y.s-=top*.4*y.b.g.filter(g=>x.b.g.includes(g)&&g!==mood).length/y.b.g.length)}
+ return out.map(b=>({...b,why:why(r,b)}))};
+// Tapas de "¿Lo leíste?": una por género, primero los que marcó
+const firsts=have=>{const pool=C.filter(b=>!have.has(norm(b.t))).sort((p,q)=>luck(p.t)-luck(q.t)),like=b=>b.g.filter(g=>R.tastes.includes(g)).length,out=[],use=(b,k)=>{if(out.length<8&&!out.some(x=>x.a===b.a||(k&&x.g[0]===b.g[0])))out.push(b)};
+ if(R.tastes.length)for(let i=0;i<4;i++)R.tastes.forEach(t=>{const b=pool.find(b=>b.g[0]===t&&!out.some(x=>x.a===b.a))||pool.filter(like).find(b=>b.g.includes(t)&&!out.some(x=>x.a===b.a));if(b)use(b)});
+ pool.forEach(b=>use(b,1));return out};
 const why=(r,b)=>{const like=r.books.filter(x=>x.s>=4).map(x=>({x,c:(x.g||[]).filter(g=>b.g.includes(g)&&T[g])})).sort((p,q)=>q.c.length-p.c.length)[0];
  const nm=l=>l.slice(0,2).map(g=>T[g].toLowerCase()).join(' y ');
  if(like?.x.a===b.a)return`Es del mismo autor que ${like.x.t}.`;
@@ -271,15 +537,15 @@ const why=(r,b)=>{const like=r.books.filter(x=>x.s>=4).map(x=>({x,c:(x.g||[]).fi
 
 // Dónde conseguirlo. utm_source=queleo le muestra a la librería que la visita vino de acá
 const buy=b=>{const t=b.t.replace(/\(.*?\)/g,'').split(':')[0].trim(),ml=norm(t+' '+b.a).replace(/ +/g,'-');
- return`<details class="buy"><summary>Conseguilo</summary><a target="_blank" rel="noopener" href="https://puesto40.com/search/?q=${encodeURIComponent(t)}&utm_source=queleo&utm_medium=referral">Buscar en Puesto 40</a><a target="_blank" rel="noopener" href="https://listado.mercadolibre.com.ar/${encodeURIComponent(ml)}">Buscar en Mercado Libre</a></details>`};
-const recs=quick,st=n=>'★'.repeat(n)+'☆'.repeat(5-n),slim=b=>({t:b.t,a:b.a,g:b.g||[],d:b.d||''});
+ return`<details class="buy"><summary>Conseguilo</summary><a target="_blank" rel="noopener" href="https://puesto40.com/search/?q=${encodeURIComponent(t)}&utm_source=queleo&utm_medium=referral">Buscar en Puesto 40</a><a target="_blank" rel="noopener" href="https://www.buscalibre.com.ar/libros/search/?q=${encodeURIComponent(norm(t+' '+b.a))}">Buscar en Buscalibre</a><a target="_blank" rel="noopener" href="https://listado.mercadolibre.com.ar/${encodeURIComponent(ml)}">Buscar en Mercado Libre</a></details>`};
+const recs=quick,st=n=>'★'.repeat(n)+'☆'.repeat(5-n),okImg=v=>typeof v==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v),slim=b=>({t:b.t,a:b.a,g:b.g||[],d:b.d||'',...(okImg(b.img)?{img:b.img}:{})}),pub=b=>{const{img,...x}=slim(b);return x};
 const key=b=>norm(b.t).slice(0,200)||'libro',isRec=b=>recsDb.find(x=>x.id===uid&&x.clave===key(b));
 let shown=[],starters=[],group=[],panel='';
 function draw(){
  document.querySelectorAll('[data-v]').forEach(e=>e.hidden=e.dataset.v!==view);
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===view));
  const sl=$('shelf').scrollLeft,have=taken(R);
- starters=R.books.length<3?START.map(find).filter(b=>!have.has(norm(b.t))):[];
+ starters=R.books.length<3?firsts(have):[];
  $('shelf').innerHTML=R.books.map((b,i)=>`<button ${sel===i?'':'class="sp" '}data-b="${i}" aria-pressed="${sel===i}" title="${esc(b.t)}" aria-label="${esc(b.t)}, ${b.s?b.s+' de 5 estrellas':'sin puntuar'}">${sel===i?`<span class="st">${b.s?st(b.s):'Puntuame'}</span>${cover(b)}`:spine(b)}</button>`).join('')+starters.map((b,i)=>`<button class="maybe" data-k="${i}" aria-label="Sumar ${esc(b.t)}"><span class="st">¿Lo leíste?</span>${cover(b)}</button>`).join('');$('shelf').scrollLeft=sl;
  const b=R.books[sel];$('edit').hidden=!b||view!=='mio';
  if(b){if(panel!==b.t){panel=b.t;$('rnote').value=isRec(b)?.comentario||''}
@@ -287,7 +553,9 @@ function draw(){
   $('rf').hidden=!ready;$('rgo').textContent=isRec(b)?'Actualizar recomendación':'Recomendar a mis amigos'}else panel='';
  const chips=(o,f)=>Object.entries(o).map(([k,v])=>`<button data-g="${k}" aria-pressed="${f(k)}">${v}</button>`).join('');
  $('tastes').innerHTML=chips(T,k=>R.tastes.includes(k));$('moods').innerHTML=chips(M,k=>mood===k);
- shown=recs(R);
+ intro=!introDone&&!R.books.length&&(!R.tastes.length||intro);$('hello').hidden=!intro;document.querySelector('.now').hidden=view!=='mio'||(intro&&!R.reading.length);$('recbox').hidden=intro;$('nt').textContent=intro?'¿Qué te gusta leer?':'Tus próximos tres';
+ if(intro){$('first').innerHTML=chips(T,k=>R.tastes.includes(k));$('hgo').disabled=!R.tastes.length}
+ shown=intro?[]:recs(R);
  $('out').innerHTML=shown.map((b,i)=>`<article>${cover(b)}<div><h3>${esc(b.t)}</h3><span>${esc(b.a)}</span><p>${esc(b.d)}</p><p><em>${esc(b.why)}</em></p><div class="row"><button data-w="${i}">Quiero leerlo</button><button data-e="${i}">Empezarlo</button><button data-y="${i}">Ya lo leí</button><button data-n="${i}">No me va</button></div>${buy(b)}</div></article>`).join('');
  $('want').innerHTML=R.want.map((b,i)=>`<li><span><b>${esc(b.t)}</b><br>${esc(b.a)}${buy(b)}</span><button data-e="${i}">Empezarlo</button><button data-done="${i}">Ya lo leí</button><button data-out="${i}">Quitar</button></li>`).join('')||'<li>Todavía nada. Guardá alguna recomendación y aparece acá.</li>';
  drawNow();drawFriends(have)}
@@ -315,14 +583,14 @@ const fitBook=b=>({t:String(b?.t||'Sin título').slice(0,200),a:String(b?.a||'')
 const today=()=>{const d=new Date;return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const pct=b=>b.total?Math.min(100,Math.round(b.page/b.total*100)):0,avance=b=>b.total?`Vas por el ${pct(b)}%`:'Poné cuántas páginas tiene y ves tu avance.',num=v=>Math.max(0,Math.min(99999,Math.round(+v)||0));
 let drawn='';
-function drawNow(){const now=JSON.stringify(R.reading.map(b=>[b.t,b.a]));
+function drawNow(){const now=JSON.stringify(R.reading.map(b=>[b.t,b.a,(b.img||'').length]));
  // Mismos libros: solo se actualizan los números, así no se pierde el casillero donde se está escribiendo
  if(now===drawn&&R.reading.length)$('rd').querySelectorAll('article').forEach((e,i)=>{const b=R.reading[i],[a,t]=e.querySelectorAll('input');e.querySelector('.mark').style.setProperty('--p',pct(b)+'%');e.querySelector('.bar i').style.width=pct(b)+'%';e.querySelector('p').textContent=avance(b);if(a!==document.activeElement)a.value=b.page||'';if(t!==document.activeElement)t.value=b.total||''});
  else $('rd').innerHTML=R.reading.map((b,i)=>`<article><div class="mark" style="--p:${pct(b)}%">${cover(b)}</div><div><h3>${esc(b.t)}</h3><span>${esc(b.a)}</span>
   <div class="pg"><label for="pg${i}">Pág.</label><input type="number" id="pg${i}" data-pg="${i}" min="0" inputmode="numeric" value="${b.page||''}"><label for="tt${i}">de</label><input type="number" id="tt${i}" data-tt="${i}" min="0" inputmode="numeric" value="${b.total||''}" placeholder="total"></div>
   <div class="pg"><label for="st${i}">Lo empecé el</label><input type="date" id="st${i}" data-st="${i}" max="${today()}" value="${esc(b.start||'')}"></div>
   <div class="bar"><i style="width:${pct(b)}%"></i></div><p>${avance(b)}</p>
-  <div class="row"><button data-plus="${i}">+10 páginas</button><button class="main" data-fin="${i}">Lo terminé</button><button data-sh="${i}">Compartir</button><button data-drop="${i}">Dejarlo</button></div></div></article>`).join('')||'<p style="margin-top:12px">No tenés ninguno empezado. Si ya está en tu estante, tocalo y elegí Lo estoy leyendo. Si no, buscalo acá abajo, en Sumá un libro, y marcá esa misma opción.</p>';
+  <div class="row"><button data-plus="${i}">+10 páginas</button><button class="main" data-fin="${i}">Lo terminé</button><button data-sh="${i}">Compartir</button>${b.img||covs[ck(b)]?"":`<button data-ph="${i}">Foto de la tapa</button>`}<button data-drop="${i}">Dejarlo</button></div></div></article>`).join('')||'<p style="margin-top:12px">No tenés ninguno empezado. Si ya está en tu estante, tocalo y elegí Lo estoy leyendo. Si no, buscalo acá abajo, en Sumá un libro, y marcá esa misma opción.</p>';
  drawn=now;
  const y=new Date().getFullYear(),n=R.books.filter(b=>String(b.fin||'').startsWith(y+'-')).length,g=R.goals[y]||0;
  $('yt').textContent=g?n>=g?`${y}: ¡meta cumplida! ${n} de ${g} libros`:`${y}: ${n} de ${g} libros`:`${y}: ${n===1?'1 libro terminado':n+' libros terminados'}`;$('yb').style.width=(g?Math.min(100,n/g*100):0)+'%';$('goal').value=g||'';
@@ -337,14 +605,14 @@ const begin=async b=>{const i=R.reading.findIndex(x=>norm(x.t)===norm(b.t));view
 const finish=i=>{const b=R.reading[i];sel=0;change('',r=>{r.reading.splice(i,1);r.books=[{...slim(b),s:b.s||0,fin:today(),...(b.start?{start:b.start}:{})},...r.books.filter(x=>norm(x.t)!==norm(b.t))]});openShare(R.books[0],'fin')};
 $('rd').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;
  if(d.plus){const b=R.reading[d.plus],n=num(b.page+10);if(b.total&&n>=b.total)return finish(+d.plus);change('',r=>r.reading[d.plus].page=n);$('rd').querySelector(`[data-plus="${d.plus}"]`)?.focus({preventScroll:true})}
- else if(d.fin)finish(+d.fin);else if(d.sh)openShare(R.reading[d.sh],R.reading[d.sh].page?'now':'new');else if(d.drop)change('Sacado de Leyendo ahora',r=>{const[b]=r.reading.splice(+d.drop,1);if(b.s)r.books.unshift({...slim(b),s:b.s,...(b.fin?{fin:b.fin}:{})})})});
+ else if(d.ph){const b=R.reading[d.ph];askPhoto(v=>setImg(b.t,v))}else if(d.fin)finish(+d.fin);else if(d.sh)openShare(R.reading[d.sh],R.reading[d.sh].page?'now':'new');else if(d.drop)change('Sacado de Leyendo ahora',r=>{const[b]=r.reading.splice(+d.drop,1);if(b.s)r.books.unshift({...slim(b),s:b.s,...(b.fin?{fin:b.fin}:{})})})});
 $('rd').addEventListener('change',e=>{const d=e.target.dataset,v=num(e.target.value);if(d.pg){const b=R.reading[d.pg];if(b.total&&v>=b.total)return finish(+d.pg);change('',r=>r.reading[d.pg].page=v)}else if(d.st)change('',r=>r.reading[d.st].start=e.target.value);else if(d.tt)change('',r=>r.reading[d.tt].total=v)});
 $('goal').onchange=()=>change('',r=>r.goals[new Date().getFullYear()]=num($('goal').value));
 $('hide').onchange=()=>change('',r=>r.hide=!$('hide').checked);
 $('efin').onchange=()=>{const v=$('efin').value;if(R.books[sel])change('',r=>{if(v)r.books[sel].fin=v;else delete r.books[sel].fin})};
 // Copia para los amigos: solo libro, página y total
 let syncing=Promise.resolve(),sent='';
-const syncNow=()=>syncing=syncing.then(async()=>{if(!ready)return;const me=uid,rows=R.hide?[]:R.reading.map(b=>({id:me,clave:key(b),libro:slim(b),pagina:b.page||0,total:b.total||0})),sig=me+JSON.stringify(rows);if(sig===sent)return;
+const syncNow=()=>syncing=syncing.then(async()=>{if(!ready)return;const me=uid,rows=R.hide?[]:R.reading.map(b=>({id:me,clave:key(b),libro:pub(b),pagina:b.page||0,total:b.total||0})),sig=me+JSON.stringify(rows);if(sig===sent)return;
  const o=await sb.from('leyendo').select('clave').eq('id',me);if(o.error)return;let ok=true;
  for(const x of o.data)if(!rows.some(w=>w.clave===x.clave))ok=!(await sb.from('leyendo').delete().eq('id',me).eq('clave',x.clave)).error&&ok;
  if(rows.length)ok=!(await sb.from('leyendo').upsert(rows)).error&&ok;if(ok)sent=sig}).catch(()=>{});
@@ -391,16 +659,24 @@ const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smo
 const addBook=b=>{view='mio';const i=R.books.findIndex(x=>norm(x.t)===norm(b.t));if(i>=0){sel=i;draw()}else{sel=0;change('',r=>{r.want=r.want.filter(x=>norm(x.t)!==norm(b.t));r.reading=r.reading.filter(x=>norm(x.t)!==norm(b.t));r.books.unshift({...slim(b),s:0})})}
  $('q').value='';sugg();$('shelf').scrollLeft=0;$('edit').scrollIntoView({block:'center',behavior:calm()})};
 let hits=[],wait,turn=0;
-const SUB=[['hist',/historical fiction|fiction, historical|novela histórica/i],['fant',/fantasy|magic/i],['juv',/juvenile|young adult|children's/i],['dist',/dystopia/i],['mist',/myster|detective|crime/i],['thri',/thriller|suspense/i],['terr',/horror|ghost/i],['sci',/science fiction/i],['rom',/romance|love stories/i],['mag',/magic(al)? realism/i],['arg',/argentin/i],['aven',/adventure/i],['hum',/humor/i],['clas',/classic/i]];
+const SUB=[['hist',/historical fiction|fiction, historical|novela histórica/i],['fant',/fantasy|magic/i],['juv',/juvenile|young adult|children's/i],['dist',/dystopia/i],['mist',/myster|detective|crime/i],['thri',/thriller|suspense/i],['terr',/horror|ghost/i],['sci',/science fiction/i],['rom',/romance|love stories/i],['mag',/magic(al)? realism/i],['arg',/argentin/i],['aven',/adventure/i],['hum',/humor/i],['clas',/classic/i],['bien',/self-help|self-actualization|self-realization|autoayuda|conduct of life|mindfulness|happiness/i],['bio',/biograph|biograf|memoir/i],['filo',/philosoph|filosof|stoic|estoic/i],['ens',/popular science|neuroscience|psycholog|psicolog|civilization/i],['neg',/business|finance|negocios|economics|leadership|success/i],['cris',/christian|cristian|catholic|católic|jesus christ|bible|biblia/i],['esp',/spiritual|espiritual|buddhis|meditation/i],['poe',/poetry|poesía/i],['cuen',/short stories|cuentos/i],['inf',/picture books|children's stories|literatura infantil/i]];
+// Géneros de un libro del buscador; si Open Library no los sabe, se usan los del mismo autor en el catálogo
+const genres=(sub,a)=>{const g=SUB.filter(([,x])=>x.test(sub)).map(([g])=>g).slice(0,5);return g.length?g:(C.find(b=>norm(b.a)===norm(a))?.g||[]).slice()};
+// Busca en la lista propia y perdona una palabra mal escrita (Buff en vez de Wolf)
+const near=n=>{const ws=n.split(/\s+/).filter(w=>w.length>2&&!/^(los|las|del|una|uno|por|con|que)$/.test(w));
+ return C.map(b=>{const x=norm(b.t+' '+b.a);return{b,m:(' '+x+' ').includes(' '+n+' ')?0:(' '+x).includes(' '+n)?.2:x.includes(n)?.4:ws.length?ws.filter(w=>!(' '+x).includes(' '+w)).length+.5:9}}).filter(o=>o.m<1||(ws.length>2&&o.m<2)).sort((p,q)=>p.m-q.m).slice(0,4).map(o=>o.b)};
 const showHits=(msg='')=>{$('sug').innerHTML=hits.map((b,i)=>`<button data-h="${i}">${b.free?`Agregar “${esc(b.t)}” a mano`:`<b>${esc(b.t)}</b>, ${esc(b.a)}`}</button>`).join('');$('pmsg').textContent=msg};
 function sugg(){const q=$('q').value.trim(),n=norm(q),id=++turn;clearTimeout(wait);
- const own=n.length<2?[]:C.filter(b=>norm(b.t+' '+b.a).includes(n)).slice(0,4),free=n.length>=2&&!own.some(b=>norm(b.t)===n)?[{t:q,a:'',g:[],free:1}]:[];
+ const own=n.length<2?[]:near(n),free=n.length>=2&&!own.some(b=>norm(b.t)===n)?[{t:q,a:'',g:[],free:1}]:[];
  hits=[...own,...free];if(n.length<3)return showHits();showHits('Buscando más libros…');
  wait=setTimeout(async()=>{let more=[],msg='';
-  try{const r=await fetch(OL+'limit=10&q='+encodeURIComponent(q.replace(/[^\p{L}\p{N} ]/gu,' ')+' language:spa'));if(!r.ok)throw 0;const seen=new Set(own.map(b=>norm(b.t)));
-   for(const d of(await r.json()).docs||[]){const e=d.editions?.docs?.[0],t=String(e?.title||d.title||''),a=String(d.author_name?.[0]||''),k=norm(t);if(!k||!a||seen.has(k))continue;seen.add(k);
-    const sub=(d.subject||[]).join(' ; '),b={t,a,g:SUB.filter(([,x])=>x.test(sub)).map(([g])=>g).slice(0,5)};b.cov=e?.cover_i||0;more.push(b)}}
-  catch{msg='El buscador de libros no responde. Podés agregarlo a mano.'}
+  const seen=new Set(own.map(b=>norm(b.t))),put=(t,a,sub,cov)=>{const k=norm(t);if(!k||!a||seen.has(k))return;seen.add(k);more.push({t,a,g:genres(sub,a),cov:cov||0})},clean=q.replace(/[^\p{L}\p{N} ]/gu,' ');
+  // Primero ediciones en español; si no hay, cualquier idioma; y si está la clave, también Google
+  const lib=async x=>{const r=await fetch(OL+'limit=10&q='+encodeURIComponent(clean+x));if(!r.ok)throw 0;for(const d of(await r.json()).docs||[]){const e=d.editions?.docs?.[0];put(String(e?.title||d.title||''),String(d.author_name?.[0]||''),(d.subject||[]).join(' ; '),e?.cover_i)}};
+  let down=0;try{await lib(' language:spa');if(!more.length)await lib('')}catch{down=1}
+  if(id!==turn)return;
+  if(more.length<3)try{(await google(q,8)).forEach(b=>put(b.t,b.a,b.sub,b.cov));if(more.length)down=0}catch{}
+  if(down)msg='El buscador de libros no responde ahora. Probá en un rato o agregalo a mano.';else if(!more.length&&!own.length)msg='No lo encontré. Fijate cómo está escrito el autor, probá solo con el título o agregalo a mano.';
   if(id!==turn)return;hits=[...own,...more.slice(0,6),...free];showHits(msg)},450)}
 
 const on=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)f(b.dataset,b)});
@@ -409,9 +685,12 @@ on('shelf',d=>{if(d.k)return addBook(starters[d.k]);sel=sel===+d.b?null:+d.b;dra
 on('es',d=>change('',r=>r.books[sel].s=+d.s));
 $('edel').onclick=()=>{const i=sel;sel=null;change('Libro quitado',r=>r.books.splice(i,1))};
 on('tastes',d=>change('',r=>r.tastes=r.tastes.includes(d.g)?r.tastes.filter(x=>x!==d.g):[...r.tastes,d.g]));
+const taste=d=>change('',r=>r.tastes=r.tastes.includes(d.g)?r.tastes.filter(x=>x!==d.g):[...r.tastes,d.g]);on('first',(d,b)=>{taste(d);$('first').querySelector(`[data-g="${d.g}"]`)?.focus({preventScroll:true})});
+$('hgo').onclick=$('hsk').onclick=()=>{introDone=true;draw();$('nt').scrollIntoView({block:'start',behavior:calm()})};
+$('more').onclick=()=>{shown.forEach(b=>seen.add(b.t));draw();$('nt').scrollIntoView({block:'start',behavior:calm()})};
 on('moods',d=>{mood=mood===d.g?'':d.g;draw()});
 let addAs='read';on('addas',d=>{addAs=d.g;document.querySelectorAll('#addas button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===addAs))});
-const pick=b=>{if(b.cov)setCov(ck(b),b.cov);if(addAs==='read')return addBook(b);$('q').value='';sugg();if(addAs==='now')begin(b);else if(taken(R).has(norm(b.t)))toast('Ese ya lo tenés guardado');else wantIt(b)};on('sug',d=>pick(hits[d.h]));$('q').oninput=sugg;
+const pick=b=>{if(b.free)return openForm({t:b.t});if(b.cov)setCov(ck(b),b.cov);if(addAs==='read')return addBook(b);$('q').value='';sugg();if(addAs==='now')begin(b);else if(taken(R).has(norm(b.t)))toast('Ese ya lo tenés guardado');else wantIt(b)};on('sug',d=>pick(hits[d.h]));$('q').oninput=sugg;
 $('q').onkeydown=e=>{if(e.key==='Enter'&&hits[0])pick(hits[0])};
 const wantIt=b=>change('Guardado en Quiero leer',r=>r.want.push(slim(b)));
 on('out',d=>{const b=shown[d.w??d.y??d.n??d.e];if(d.e)begin(b);else if(d.w)wantIt(b);else if(d.y)addBook(b);else change('Listo, no te lo muestro más',r=>r.no.push(slim(b)))});
@@ -419,13 +698,47 @@ on('want',d=>{if(d.e)begin(R.want[d.e]);else if(d.done)addBook(R.want[d.done]);e
 $('toast').lastChild.onclick=()=>{$('toast').hidden=true;undo?.()};
 document.addEventListener('error',e=>{if(e.target.matches?.('.cover img'))e.target.remove()},true);
 
+// ---- Cargar un libro que no está en el buscador ----
+$('mg').innerHTML='<option value="">Elegir (opcional)</option>'+Object.entries(T).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+let mimg='',onPhoto=null,reading=0;
+const openForm=({t='',a='',img=''})=>{mimg=img;$('mt').value=t;$('ma').value=a;$('mg').value='';$('mi').hidden=!img;if(img)$('mi').src=img;$('ms').textContent='';$('mf').hidden=false;$('sug').innerHTML='';$('pmsg').textContent='';$('mf').scrollIntoView({block:'center',behavior:calm()});if(!img)$(t?'ma':'mt').focus({preventScroll:true})};
+const closeForm=()=>{reading++;$('mf').hidden=true;mimg='';$('q').value='';hits=[]};
+const askPhoto=f=>{onPhoto=f;$('phf').click()};
+const draw2=(im,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);return c};
+const thumb=im=>{const k=Math.min(1,200/im.width,300/im.height);return draw2(im,Math.round(im.width*k),Math.round(im.height*k)).toDataURL('image/jpeg',.62)};
+const fits=v=>JSON.stringify(R).length+v.length<430000||(toast('Ya no entran más fotos en tu estante. Los libros se siguen guardando sin foto.'),false);
+const setImg=(t,v)=>{if(fits(v))change('Tapa puesta',r=>{for(const k of['books','reading'])r[k].forEach(b=>{if(norm(b.t)===norm(t))b.img=v})})};
+$('phf').onchange=async()=>{const f=$('phf').files[0];$('phf').value='';if(!f)return;let im;try{im=await createImageBitmap(f)}catch{return toast('No pude abrir esa foto. Probá con otra.')}
+ const v=thumb(im);if(onPhoto){const g=onPhoto;onPhoto=null;return g(v)}
+ openForm({img:v});const id=++reading;$('ms').textContent='Leyendo la tapa… la primera vez puede tardar un poco. Si preferís, escribilo vos.';
+ try{const x=await readCover(im);if(id!==reading)return;if(x.t&&!$('mt').value)$('mt').value=x.t;if(x.a&&!$('ma').value)$('ma').value=x.a;$('ms').textContent=x.t?'Esto leí en la tapa. Corregí lo que haga falta.':'No pude leer la tapa. Escribí el título y el autor.'}
+ catch{if(id===reading)$('ms').textContent='No pude leer la tapa. Escribí el título y el autor.'}};
+// Lector de texto: corre en el dispositivo, la foto no se manda a ningún lado
+let ocr=null;
+const getOcr=()=>ocr||(ocr=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.integrity='sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F';s.crossOrigin='anonymous';s.onload=()=>Tesseract.createWorker('spa',1).then(async w=>{await w.setParameters({tessedit_pageseg_mode:'11'});ok(w)}).catch(no);s.onerror=no;document.head.append(s)}).catch(e=>{ocr=null;throw e}));
+const pretty=(x,name)=>{x=x.replace(/\s+/g,' ').replace(/^[^\p{L}\p{N}¿¡]+|[^\p{L}\p{N}?!.)]+$/gu,'').trim();const L=x.replace(/[^\p{L}]/gu,'');if(!L||L!==L.toUpperCase())return x;x=x.toLowerCase();return name?x.replace(/(^|[\s.\-])(\p{L})/gu,(m,p,c)=>p+c.toUpperCase()).replace(/ (Y|De|Del|La|Las|Los) /g,m=>m.toLowerCase()):x.replace(/\p{L}/u,c=>c.toUpperCase())};
+async function readCover(im){const k=Math.min(1,1300/Math.max(im.width,im.height)),c=draw2(im,Math.round(im.width*k),Math.round(im.height*k)),w=await getOcr(),{data}=await w.recognize(c);
+ // Renglones confiables, con el alto de sus letras
+ const ls=(data.lines||[]).map(l=>{const ws=l.words.filter(q=>q.confidence>55&&/[\p{L}\p{N}&]/u.test(q.text));return ws.length?{x:ws.map(q=>q.text).join(' '),y0:Math.min(...ws.map(q=>q.bbox.y0)),y1:Math.max(...ws.map(q=>q.bbox.y1))}:null}).filter(l=>l&&l.y1-l.y0>c.height*.012).sort((p,q)=>p.y0-q.y0);
+ // Se agrupan los que están cerca y tienen un tamaño parecido
+ const up=x=>{const q=x.replace(/[^\p{L}]/gu,'');return q.length>1&&q===q.toUpperCase()},g=[];for(const l of ls){if(/^[&y]$/i.test(l.x))continue;const h=l.y1-l.y0,p=g.at(-1),k=p?h/p.h:0,gap=p?(l.y0-p.y1)/Math.max(h,p.h):9;
+  if(p&&up(l.x)===up(p.x)&&k>(up(l.x)?.64:.74)&&k<(up(l.x)?1.55:1.35)&&gap<(k>.8&&k<1.25?2.9:1.3)){p.x+=(gap>1.3?(up(p.x)?' Y ':' y '):' ')+l.x;p.y1=l.y1;p.h=Math.min(p.h,h)}else g.push({x:l.x,y0:l.y0,y1:l.y1,h})}
+ const big=g.filter(q=>q.x.replace(/[^\p{L}\p{N}]/gu,'').length>1),max=Math.max(0,...big.map(q=>q.h)),title=big.find(q=>q.h>max*.8);if(!title)return{};
+ const rest=big.filter(q=>q!==title&&/\p{L}{3}/u.test(q.x)).sort((p,q)=>q.h-p.h);return{t:pretty(title.x).slice(0,120),a:rest[0]?pretty(rest[0].x,1).slice(0,100):''}}
+$('phb').onclick=()=>{onPhoto=null;$('phf').click()};$('mnb').onclick=()=>openForm({t:$('q').value.trim()});$('mx').onclick=closeForm;
+$('mswap').onclick=()=>{const t=$('mt').value;$('mt').value=$('ma').value;$('ma').value=t};
+$('eph').onclick=()=>{const b=R.books[sel];if(b)askPhoto(v=>setImg(b.t,v))};
+$('mf').onsubmit=e=>{e.preventDefault();const t=$('mt').value.trim(),a=$('ma').value.trim(),g=$('mg').value;if(!t){$('ms').textContent='Falta el título.';return $('mt').focus()}
+ const known=find(t),b={t,a,g:g?[g]:known?known.g:genres('',a),d:'',...(mimg&&fits(mimg)?{img:mimg}:{})};closeForm();
+ if(addAs==='now')begin(b);else if(addAs==='want'){if(taken(R).has(norm(t)))toast('Ese ya lo tenés guardado');else wantIt(b)}else addBook(b)};
+
 // ---- Amigos ----
 const oops=()=>toast('No salió. Revisá tu conexión y probá de nuevo.');
 let loaded=false;
 async function loadFriends(quiet){const me=uid,bad=()=>quiet||oops();try{const[a,b,c,w]=await Promise.all([sb.from('recomendados').select('*').order('creado',{ascending:false}).limit(300),sb.from('amistades').select('*'),sb.from('perfiles').select('id,usuario'),sb.from('leyendo').select('*').limit(200)]);
  if(uid!==me)return;if(a.error||b.error||c.error)return bad();loaded=true;nowDb=w.error?[]:w.data.filter(x=>x.id!==uid);recsDb=a.data;links=b.data.sort((p,q)=>p.aceptada-q.aceptada);names=Object.fromEntries(c.data.map(p=>[p.id,p.usuario]));draw()}catch{bad()}}
 const act=async(q,m)=>{try{const{error}=await q;if(error)return oops();if(m)toast(m);await loadFriends()}catch{oops()}};
-$('rf').onsubmit=e=>{e.preventDefault();const b=R.books[sel];if(b)act(sb.from('recomendados').upsert({id:uid,clave:key(b),libro:slim(b),estrellas:b.s||0,comentario:$('rnote').value.trim()}),'Ya está en el club de lectura')};
+$('rf').onsubmit=e=>{e.preventDefault();const b=R.books[sel];if(b)act(sb.from('recomendados').upsert({id:uid,clave:key(b),libro:pub(b),estrellas:b.s||0,comentario:$('rnote').value.trim()}),'Ya está en el club de lectura')};
 on('fl',d=>{const b=group[d.w??d.y??d.x??d.e];if(d.e)begin(b);else if(d.w)wantIt(b);else if(d.y)addBook(b);else act(sb.from('recomendados').delete().eq('id',uid).eq('clave',b.who[0].clave),'Recomendación quitada')});
 on('flist',d=>{const l=links[d.ok??d.no];if(d.ok)act(sb.from('amistades').update({aceptada:true}).eq('de',l.de).eq('para',uid),'¡Ya son amigos!');else act(sb.from('amistades').delete().eq('de',l.de).eq('para',l.para),'Listo')});
 $('af').onsubmit=async e=>{e.preventDefault();const n=$('fn').value.trim();if(!n)return;const{data,error}=await sb.rpc('pedir_amistad',{nombre:n});
