@@ -57,7 +57,7 @@ input[type=text],input[type=email],input[type=password]{width:100%;min-height:48
 <svg class="lamp" style="left:22%" viewBox="0 0 74 92" aria-hidden="true"><path d="M36 0h2v42h-2z" fill="#1a0e06"/><path d="M29 40h16l4 10H25z" fill="#b98532"/><path d="M12 72c0-14 11-24 25-24s25 10 25 24z" fill="#1d5a45"/><path d="M12 72h50v4H12z" fill="#d9a94a"/><ellipse cx="37" cy="78" rx="13" ry="7" fill="#ffeab0"/></svg>
 <svg class="lamp" style="left:78%" viewBox="0 0 74 92" aria-hidden="true"><path d="M36 0h2v42h-2z" fill="#1a0e06"/><path d="M29 40h16l4 10H25z" fill="#b98532"/><path d="M12 72c0-14 11-24 25-24s25 10 25 24z" fill="#1d5a45"/><path d="M12 72h50v4H12z" fill="#d9a94a"/><ellipse cx="37" cy="78" rx="13" ry="7" fill="#ffeab0"/></svg>
 <div class="stage"><div data-v="mio"><div id="shelf"></div></div>
-<div data-v="amigos" class="club" hidden><h2>El club de lectura</h2><p>Lo que recomiendan vos y tus amigos, con sus estrellas y su comentario.</p></div></div>
+<div data-v="amigos" class="club" hidden><h2>El club de lectura</h2><p>Lo que recomiendan vos y tus amigos, con sus estrellas y su comentario.</p><div class="row" id="inv" hidden style="justify-content:center;margin-top:16px"><button class="main" id="share">Invitar con un link</button><button id="goadd">Sumar por usuario</button></div></div></div>
 <div class="plank"></div></div>
 <div class="riser"></div>
 </header>
@@ -89,12 +89,12 @@ article p{margin:8px 0}article .row{margin-top:12px}article em{color:var(--wine)
 <div><h2>Tus gustos</h2><div class="row chips" id="tastes"></div></div></div></section>
 <section class="band" data-v="mio"><div class="in"><h2>Quiero leer</h2><ul id="want" class="list"></ul></div></section>
 
-<section class="band" data-v="amigos" hidden><div class="in">
-<div id="gate"><h2>Entrá para ver a tus amigos</h2><p style="margin:12px 0 18px" id="gmsg">Con una cuenta tu estante te sigue a cualquier dispositivo y podés compartir recomendaciones.</p><button class="main" id="ggo">Entrar o crear cuenta</button></div>
-<div id="club" hidden><h2>Recomendados</h2><p id="fe" style="margin-top:14px">Todavía no hay ninguno. Tocá un libro de tu estante y elegí Recomendar a mis amigos.</p><div id="fl"></div></div></div></section>
 <section class="band fr" id="frs" hidden><div class="in"><h2>Tus amigos</h2>
 <form id="af"><label for="fn">Sumá a alguien por su nombre de usuario. El tuyo es <b id="mynick"></b></label><input type="text" id="fn" maxlength="24" autocapitalize="none" autocomplete="off" placeholder="nombre_de_usuario"><button class="main">Mandar pedido</button><p class="note" id="amsg" role="status"></p></form>
 <ul id="flist" class="list"></ul></div></section>
+<section class="band" data-v="amigos" hidden><div class="in">
+<div id="gate"><h2>Entrá para ver a tus amigos</h2><p style="margin:12px 0 18px" id="gmsg">Con una cuenta tu estante te sigue a cualquier dispositivo y podés compartir recomendaciones.</p><button class="main" id="ggo">Entrar o crear cuenta</button></div>
+<div id="club" hidden><h2>Recomendados</h2><p id="fe" style="margin-top:14px">Todavía no hay ninguno. Tocá un libro de tu estante y elegí Recomendar a mis amigos.</p><div id="fl"></div></div></div></section>
 <footer class="band" style="background:var(--deep);color:#dccfa9;padding-block:26px"><div class="in"><p id="foot">Tu estante se guarda en este dispositivo y navegador.</p><p>Los datos y las tapas vienen de <a href="https://openlibrary.org" style="color:var(--gold)">Open Library</a>.</p></div></footer>
 
 <style>
@@ -264,7 +264,7 @@ function draw(){
  $('want').innerHTML=R.want.map((b,i)=>`<li><span><b>${esc(b.t)}</b><br>${esc(b.a)}</span><button data-done="${i}">Lo terminé</button><button data-out="${i}">Quitar</button></li>`).join('')||'<li>Todavía nada. Guardá alguna recomendación y aparece acá.</li>';
  drawFriends(have)}
 function drawFriends(have){
- $('acc').textContent=ready?'@'+nick:'Entrar';$('gate').hidden=ready;$('club').hidden=!ready;$('frs').hidden=!ready||view!=='amigos';
+ $('acc').textContent=ready?'@'+nick:'Entrar';$('gate').hidden=ready;$('inv').hidden=!ready;$('club').hidden=!ready;$('frs').hidden=!ready||view!=='amigos';
  if(sb)$('foot').textContent=ready?'Tu estante se guarda en tu cuenta.':'Sin cuenta, tu estante se guarda solo en este dispositivo.';
  if(!ready)return;$('mynick').textContent='@'+nick;
  const m=new Map;recsDb.forEach(x=>{if(!m.has(x.clave))m.set(x.clave,{...fitBook(x.libro),who:[]});m.get(x.clave).who.push(x)});
@@ -315,6 +315,16 @@ on('flist',d=>{const l=links[d.ok??d.no];if(d.ok)act(sb.from('amistades').update
 $('af').onsubmit=async e=>{e.preventDefault();const n=$('fn').value.trim();if(!n)return;const{data,error}=await sb.rpc('pedir_amistad',{nombre:n});
  $('amsg').textContent=error?'No salió. Probá de nuevo.':({no_existe:'No encontré a nadie con ese nombre.',sos_vos:'Ese sos vos.',aceptada:'¡Ya son amigos!',enviado:'Pedido enviado. Cuando lo acepte, vas a ver lo que recomienda.'})[data]||'No salió. Probá de nuevo.';if(!error&&(data==='enviado'||data==='aceptada')){$('fn').value='';loadFriends()}};
 
+// Invitaciones: el link lleva el nombre de quien invita y se recuerda hasta que la persona entra
+let guest='';const HK='queleo-invita';
+const readInvite=()=>{const m=/^#amigo-([a-z0-9_]{3,20})$/.exec(location.hash);try{if(m)localStorage.setItem(HK,m[1]);guest=m?.[1]||localStorage.getItem(HK)||''}catch{guest=m?.[1]||''}
+ if(m)history.replaceState(null,'',location.pathname+location.search);if(!guest)return;view='amigos';$('gate').querySelector('h2').textContent='@'+guest+' te invitó al club de lectura'};
+const useInvite=()=>{if(!guest)return;const g=guest;guest='';try{localStorage.removeItem(HK)}catch{}if(g===nick)return;view='amigos';$('fn').value=g;$('amsg').textContent='@'+g+' te invitó. Tocá Mandar pedido para ser amigos.';draw();$('frs').scrollIntoView({block:'center',behavior:calm()})};
+$('goadd').onclick=()=>{$('frs').scrollIntoView({block:'center',behavior:calm()});$('fn').focus({preventScroll:true})};
+$('share').onclick=async()=>{const url=location.origin+location.pathname+'#amigo-'+nick,text='Sumate a mi club de lectura en Qué leo ahora';
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{return await navigator.share({title:'Qué leo ahora',text,url})}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(text+': '+url);toast('Link copiado. Pegalo en WhatsApp o donde quieras')}catch{toast('Copiá este link: '+url)}};
+
 // ---- Cuentas ----
 let mode='in',session=null;
 const MODES={in:['Entrar','Entrar','No tengo cuenta: crear una'],up:['Crear cuenta','Crear mi cuenta','Ya tengo cuenta: entrar'],nick:['Elegí tu nombre','Guardar',''],me:['Tu cuenta','','']};
@@ -337,12 +347,13 @@ async function enter(){const id=session.user.id,p=await sb.from('perfiles').sele
  const far=s.data?fit(s.data.datos):null;
  // La copia local se suma si no era de nadie o si es mía y quedó sin subir; si es de otra cuenta, se descarta
  if(!owner||(owner===id&&pend)){if(far)R=merge(R,far);pend=true}else{R=far||blank();pend=!far}
- owner=uid=id;nick=p.data.usuario;ready=true;sel=null;local();draw();push();loadFriends();if($('dlg').open)$('dlg').close()}
+ owner=uid=id;nick=p.data.usuario;ready=true;sel=null;local();draw();push();loadFriends();if($('dlg').open)$('dlg').close();useInvite()}
 const leave=()=>{ready=false;session=null;uid=owner=nick='';recsDb=links=[];names={};R=blank();pend=false;sel=null;local();draw();if($('dlg').open)$('dlg').close()};
 $('out1').onclick=async()=>{clearTimeout(timer);await push();if(pend)return toast('Hay cambios sin guardar. Revisá tu conexión antes de cerrar sesión.');await sb.auth.signOut({scope:'local'});leave()};
 $('kill').onclick=async()=>{const k=$('kill');if(!k.dataset.sure){k.dataset.sure=1;return k.textContent='¿Seguro? Se borra todo y no se recupera'}
  const{error}=await sb.rpc('borrar_mi_cuenta');if(error)return oops();await sb.auth.signOut({scope:'local'}).catch(()=>{});leave();toast('Tu cuenta y tus datos se borraron')};
-draw();
+readInvite();draw();
+addEventListener('hashchange',()=>{readInvite();if(ready)useInvite();else draw()});
 const cfg=window.QUELEO||{};
 if(/^https:\/\//.test(cfg.url||'')&&cfg.clave&&!/^sb_secret_/.test(cfg.clave)){$('acc').hidden=false;$('ggo').disabled=true;const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js';s.integrity='sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7';s.crossOrigin='anonymous';
  s.onload=async()=>{try{sb=supabase.createClient(cfg.url.trim().replace(/\/(rest\/v1\/?)?$/,''),cfg.clave.trim());$('ggo').disabled=false;const{data}=await sb.auth.getSession();session=data.session;if(session)await enter();else draw()}catch{oops()}};
