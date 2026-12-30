@@ -64,7 +64,7 @@ input[type=text],input[type=email],input[type=password]{width:100%;min-height:48
 <div class="plank"></div></div>
 <div class="riser"></div>
 </header>
-<section class="band" id="edit" hidden aria-label="Puntuar libro"><div class="in"><div><h3 id="et"></h3><span id="ea"></span></div><span class="stars" id="es"></span><div class="row"><label class="note" for="efin" style="align-self:center">Lo terminé el</label><input type="date" id="efin" style="min-height:44px;border:1px solid var(--line);border-radius:3px;background:#fff;padding:4px 10px"><button id="eshare">Compartir</button><button id="edel">Sacar del estante</button></div>
+<section class="band" id="edit" hidden aria-label="Puntuar libro"><div class="in"><div><h3 id="et"></h3><span id="ea"></span></div><span class="stars" id="es"></span><div class="row"><button class="main" id="enow">Lo estoy leyendo</button><label class="note" for="efin" style="align-self:center">Lo terminé el</label><input type="date" id="efin" style="min-height:44px;border:1px solid var(--line);border-radius:3px;background:#fff;padding:4px 10px"><button id="eshare">Compartir</button><button id="edel">Sacar del estante</button></div>
 <form id="rf" hidden><label for="rnote" class="note">¿Por qué lo recomendás? (opcional)</label><input type="text" id="rnote" maxlength="300" placeholder="No lo pude soltar"><button class="main" id="rgo">Recomendar a mis amigos</button></form></div></section>
 
 <style>
@@ -78,7 +78,7 @@ article p{margin:8px 0}article .row{margin-top:12px}article em{color:var(--wine)
 <style>
 .now{background:var(--card);border-bottom:1px solid var(--line)}.now article{margin-top:24px;grid-template-columns:118px 1fr!important;max-width:640px}.now article .cover{width:118px}
 .mark{position:relative}.mark::after{content:"";position:absolute;top:-6px;right:14px;width:17px;height:calc(16% + var(--p)*.8);background:var(--wine);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 9px),0 100%);transition:height .4s}
-.pg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.pg input[type=number]{width:68px;appearance:textfield;-moz-appearance:textfield;min-height:44px;border:1px solid var(--line);border-radius:3px;background:#fff;padding:4px 8px;font-size:18px}.pg input::-webkit-inner-spin-button{appearance:none}
+.pg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.pg input[type=date]{min-height:44px;border:1px solid var(--line);border-radius:3px;background:#fff;padding:4px 8px;font-size:18px}.pg input[type=number]{width:68px;appearance:textfield;-moz-appearance:textfield;min-height:44px;border:1px solid var(--line);border-radius:3px;background:#fff;padding:4px 8px;font-size:18px}.pg input::-webkit-inner-spin-button{appearance:none}
 .bar{height:10px;background:#e0cfa6;border-radius:5px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--wine)}
 .year{margin-top:32px;max-width:640px}.sw{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:14px}.sw input{width:22px;height:22px;accent-color:var(--wine)}
 #rd,#rgrid{display:grid;gap:8px 40px}@media(min-width:900px){#rd{grid-template-columns:1fr 1fr}}
@@ -317,24 +317,25 @@ function drawNow(){const now=JSON.stringify(R.reading.map(b=>[b.t,b.a]));
  if(now===drawn&&R.reading.length)$('rd').querySelectorAll('article').forEach((e,i)=>{const b=R.reading[i],[a,t]=e.querySelectorAll('input');e.querySelector('.mark').style.setProperty('--p',pct(b)+'%');e.querySelector('.bar i').style.width=pct(b)+'%';e.querySelector('p').textContent=avance(b);if(a!==document.activeElement)a.value=b.page||'';if(t!==document.activeElement)t.value=b.total||''});
  else $('rd').innerHTML=R.reading.map((b,i)=>`<article><div class="mark" style="--p:${pct(b)}%">${cover(b)}</div><div><h3>${esc(b.t)}</h3><span>${esc(b.a)}</span>
   <div class="pg"><label for="pg${i}">Pág.</label><input type="number" id="pg${i}" data-pg="${i}" min="0" inputmode="numeric" value="${b.page||''}"><label for="tt${i}">de</label><input type="number" id="tt${i}" data-tt="${i}" min="0" inputmode="numeric" value="${b.total||''}" placeholder="total"></div>
+  <div class="pg"><label for="st${i}">Lo empecé el</label><input type="date" id="st${i}" data-st="${i}" max="${today()}" value="${esc(b.start||'')}"></div>
   <div class="bar"><i style="width:${pct(b)}%"></i></div><p>${avance(b)}</p>
-  <div class="row"><button data-plus="${i}">+10 páginas</button><button class="main" data-fin="${i}">Lo terminé</button><button data-sh="${i}">Compartir</button><button data-drop="${i}">Dejarlo</button></div></div></article>`).join('')||'<p style="margin-top:12px">No tenés ninguno empezado. Tocá Empezarlo en una recomendación, o buscá abajo el que estás leyendo.</p>';
+  <div class="row"><button data-plus="${i}">+10 páginas</button><button class="main" data-fin="${i}">Lo terminé</button><button data-sh="${i}">Compartir</button><button data-drop="${i}">Dejarlo</button></div></div></article>`).join('')||'<p style="margin-top:12px">No tenés ninguno empezado. Si ya está en tu estante, tocalo y elegí Lo estoy leyendo. Si no, buscalo acá abajo, en Sumá un libro, y marcá esa misma opción.</p>';
  drawn=now;
  const y=new Date().getFullYear(),n=R.books.filter(b=>String(b.fin||'').startsWith(y+'-')).length,g=R.goals[y]||0;
  $('yt').textContent=g?n>=g?`${y}: ¡meta cumplida! ${n} de ${g} libros`:`${y}: ${n} de ${g} libros`:`${y}: ${n===1?'1 libro terminado':n+' libros terminados'}`;$('yb').style.width=(g?Math.min(100,n/g*100):0)+'%';$('goal').value=g||'';
  $('hidew').hidden=!ready;$('hide').checked=!R.hide}
 const begin=async b=>{const i=R.reading.findIndex(x=>norm(x.t)===norm(b.t));view='mio';
- if(i<0)change('Ya está en Leyendo ahora',r=>{r.want=r.want.filter(x=>norm(x.t)!==norm(b.t));r.reading.unshift({...slim(b),page:0,total:0,start:today()})});else draw();
+ if(i<0)change('Ya está en Leyendo ahora',r=>{const same=x=>norm(x.t)===norm(b.t),old=r.books.find(same);r.want=r.want.filter(x=>!same(x));r.books=r.books.filter(x=>!same(x));sel=null;r.reading.unshift({...slim(b),page:0,total:0,start:today(),...(old?.s?{s:old.s}:{}),...(old?.fin?{fin:old.fin}:{})})});else draw();
  $('rd').scrollIntoView({block:'center',behavior:calm()});if(i>=0||!b.a)return;
  // Cantidad de páginas aproximada, para no tener que buscarla
  try{const q=(b.t+' '+b.a).replace(/\(.*?\)|[^\p{L}\p{N} ]/gu,' '),j=await(await fetch('https://openlibrary.org/search.json?limit=3&fields=key,author_name,number_of_pages_median&q='+encodeURIComponent(q))).json(),last=norm(b.a).split(' ').pop();
   const d=(j.docs||[]).find(d=>d.number_of_pages_median&&(d.author_name||[]).some(a=>norm(a).includes(last))),x=R.reading.find(x=>norm(x.t)===norm(b.t));
   if(d&&x&&!x.total&&document.activeElement?.type!=='number'){x.total=num(d.number_of_pages_median);save()}}catch{}};
-const finish=i=>{const b=R.reading[i];sel=0;change('',r=>{r.reading.splice(i,1);r.books=[{...slim(b),s:0,fin:today()},...r.books.filter(x=>norm(x.t)!==norm(b.t))]});openShare(R.books[0],'fin')};
+const finish=i=>{const b=R.reading[i];sel=0;change('',r=>{r.reading.splice(i,1);r.books=[{...slim(b),s:b.s||0,fin:today(),...(b.start?{start:b.start}:{})},...r.books.filter(x=>norm(x.t)!==norm(b.t))]});openShare(R.books[0],'fin')};
 $('rd').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;
  if(d.plus){const b=R.reading[d.plus],n=num(b.page+10);if(b.total&&n>=b.total)return finish(+d.plus);change('',r=>r.reading[d.plus].page=n);$('rd').querySelector(`[data-plus="${d.plus}"]`)?.focus({preventScroll:true})}
- else if(d.fin)finish(+d.fin);else if(d.sh)openShare(R.reading[d.sh],R.reading[d.sh].page?'now':'new');else if(d.drop)change('Sacado de Leyendo ahora',r=>r.reading.splice(+d.drop,1))});
-$('rd').addEventListener('change',e=>{const d=e.target.dataset,v=num(e.target.value);if(d.pg){const b=R.reading[d.pg];if(b.total&&v>=b.total)return finish(+d.pg);change('',r=>r.reading[d.pg].page=v)}else if(d.tt)change('',r=>r.reading[d.tt].total=v)});
+ else if(d.fin)finish(+d.fin);else if(d.sh)openShare(R.reading[d.sh],R.reading[d.sh].page?'now':'new');else if(d.drop)change('Sacado de Leyendo ahora',r=>{const[b]=r.reading.splice(+d.drop,1);if(b.s)r.books.unshift({...slim(b),s:b.s,...(b.fin?{fin:b.fin}:{})})})});
+$('rd').addEventListener('change',e=>{const d=e.target.dataset,v=num(e.target.value);if(d.pg){const b=R.reading[d.pg];if(b.total&&v>=b.total)return finish(+d.pg);change('',r=>r.reading[d.pg].page=v)}else if(d.st)change('',r=>r.reading[d.st].start=e.target.value);else if(d.tt)change('',r=>r.reading[d.tt].total=v)});
 $('goal').onchange=()=>change('',r=>r.goals[new Date().getFullYear()]=num($('goal').value));
 $('hide').onchange=()=>change('',r=>r.hide=!$('hide').checked);
 $('efin').onchange=()=>{const v=$('efin').value;if(R.books[sel])change('',r=>{if(v)r.books[sel].fin=v;else delete r.books[sel].fin})};
@@ -381,7 +382,7 @@ $('ds').onclick=e=>{const n=+e.target.closest('button')?.dataset.s;if(!n)return;
 $('dshare').onclick=()=>navigator.share({files:[shot],text:`${{new:'Empecé a leer',now:'Estoy leyendo',fin:'Terminé de leer'}[kind]} ${shared.t}. https://${SITE}/`}).catch(()=>{});
 $('ddown').onclick=()=>{const a=document.createElement('a');a.href=$('shot').src;a.download='que-leo-ahora.png';a.click()};
 $('drec').onclick=()=>{$('done').close();view='mio';sel=R.books.findIndex(x=>norm(x.t)===norm(shared.t));draw();$('edit').scrollIntoView({block:'center',behavior:calm()});$('rnote').focus({preventScroll:true})};
-$('dclose').onclick=()=>$('done').close();$('eshare').onclick=()=>{if(R.books[sel])openShare(R.books[sel],'fin')};
+$('dclose').onclick=()=>$('done').close();$('enow').onclick=()=>{if(R.books[sel])begin(R.books[sel])};$('eshare').onclick=()=>{if(R.books[sel])openShare(R.books[sel],'fin')};
 
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 const addBook=b=>{view='mio';const i=R.books.findIndex(x=>norm(x.t)===norm(b.t));if(i>=0){sel=i;draw()}else{sel=0;change('',r=>{r.want=r.want.filter(x=>norm(x.t)!==norm(b.t));r.reading=r.reading.filter(x=>norm(x.t)!==norm(b.t));r.books.unshift({...slim(b),s:0})})}
