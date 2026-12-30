@@ -69,6 +69,7 @@ input[type=text],input[type=email],input[type=password]{width:100%;min-height:48
 article{display:grid;grid-template-columns:118px 1fr;gap:20px;align-items:start}
 @media(min-width:800px){article{grid-template-columns:1fr}article .cover{width:150px}}
 article p{margin:8px 0}article .row{margin-top:12px}article em{color:var(--wine)}
+.buy{margin-top:10px}.buy summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;color:var(--wine);font-weight:600;text-decoration:underline;text-underline-offset:3px;list-style:none}.buy summary::-webkit-details-marker{display:none}.buy a{display:flex;align-items:center;min-height:44px;color:var(--ink);border-top:1px solid var(--line)}
 .chips{margin-top:16px}.chips button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 </style>
 <section class="band" data-v="mio"><div class="in">
@@ -89,25 +90,26 @@ article p{margin:8px 0}article .row{margin-top:12px}article em{color:var(--wine)
 <div><h2>Tus gustos</h2><div class="row chips" id="tastes"></div></div></div></section>
 <section class="band" data-v="mio"><div class="in"><h2>Quiero leer</h2><ul id="want" class="list"></ul></div></section>
 
-<section class="band fr" id="frs" hidden><div class="in"><h2>Tus amigos</h2>
+<section class="band fr" id="frs" hidden><div class="in"><div id="nw" hidden style="margin-bottom:34px"><h2>Novedades</h2><ul id="news" class="list"></ul></div><h2>Tus amigos</h2>
 <form id="af"><label for="fn">Sumá a alguien por su nombre de usuario. El tuyo es <b id="mynick"></b></label><input type="text" id="fn" maxlength="24" autocapitalize="none" autocomplete="off" placeholder="nombre_de_usuario"><button class="main">Mandar pedido</button><p class="note" id="amsg" role="status"></p></form>
 <ul id="flist" class="list"></ul></div></section>
 <section class="band" data-v="amigos" hidden><div class="in">
 <div id="gate"><h2>Entrá para ver a tus amigos</h2><p style="margin:12px 0 18px" id="gmsg">Con una cuenta tu estante te sigue a cualquier dispositivo y podés compartir recomendaciones.</p><button class="main" id="ggo">Entrar o crear cuenta</button></div>
 <div id="club" hidden><h2>Recomendados</h2><p id="fe" style="margin-top:14px">Todavía no hay ninguno. Tocá un libro de tu estante y elegí Recomendar a mis amigos.</p><div id="fl"></div></div></div></section>
-<footer class="band" style="background:var(--deep);color:#dccfa9;padding-block:26px"><div class="in"><p id="foot">Tu estante se guarda en este dispositivo y navegador.</p><p>Los datos y las tapas vienen de <a href="https://openlibrary.org" style="color:var(--gold)">Open Library</a>.</p></div></footer>
+<footer class="band" style="background:var(--deep);color:#dccfa9;padding-block:26px"><div class="in"><p id="foot">Tu estante se guarda en este dispositivo y navegador.</p><p>Los datos y las tapas vienen de <a href="https://openlibrary.org" style="color:var(--gold)">Open Library</a>.</p><p>Los links a tiendas son para ayudarte a conseguir los libros: no cobramos comisión.</p></div></footer>
 
 <style>
+.n{display:inline-block;min-width:24px;margin-left:8px;padding:0 6px;border-radius:12px;background:var(--wine);color:#fff3dc;font-size:16px;line-height:24px;text-align:center}
 dialog{border:0;padding:30px 26px;width:min(440px,calc(100vw - 24px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px #000a,inset 0 0 0 7px var(--card),inset 0 0 0 8px var(--line)}dialog::backdrop{background:#0b241bcc}
 dialog form{display:grid;gap:6px;margin-top:14px}dialog .main{margin-top:12px}dialog label{margin-top:6px}
 #toast{position:fixed;bottom:16px;left:16px;right:16px;max-width:460px;margin:auto;background:var(--ink);color:var(--paper);border-radius:3px;padding:8px 8px 8px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:5}#toast button{border:0;text-decoration:underline}
 </style>
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Entrar</h2>
 <form id="lf"><div id="nb"><label for="nick">Nombre de usuario</label><input type="text" id="nick" maxlength="20" autocapitalize="none" autocomplete="username"><span class="note">De 3 a 20: letras sin acento, números o guion bajo. Así te encuentran tus amigos.</span></div>
-<div id="cb"><label for="mail">Mail</label><input type="email" id="mail" autocomplete="email"><label for="pw">Contraseña</label><input type="password" id="pw" minlength="8"><span class="note" id="pn">Mínimo 8 caracteres. Guardala bien: por ahora no se puede recuperar si la olvidás.</span></div>
+<div id="mb"><label for="mail">Mail</label><input type="email" id="mail" autocomplete="email"></div><div id="pb"><label for="pw" id="pl">Contraseña</label><input type="password" id="pw" minlength="8"><span class="note" id="pn">Mínimo 8 caracteres. Usá un mail tuyo de verdad: con ese recuperás la cuenta si la olvidás.</span></div>
 <button class="main" id="lgo">Entrar</button><p id="lm" role="alert" style="color:var(--wine)"></p></form>
 <div id="ub" hidden><p style="margin:10px 0 18px">Tu estante se guarda en tu cuenta.</p><div class="row"><button class="main" id="out1">Cerrar sesión</button><button id="kill">Borrar mi cuenta</button></div></div>
-<div class="row" style="margin-top:14px"><button class="link" id="sw" type="button">No tengo cuenta: crear una</button><button class="link" id="dx" type="button">Cerrar</button></div></dialog>
+<div class="row" style="margin-top:14px"><button class="link" id="fg" type="button">Olvidé mi contraseña</button><button class="link" id="sw" type="button">No tengo cuenta: crear una</button><button class="link" id="dx" type="button">Cerrar</button></div></dialog>
 <div id="toast" role="status" hidden><span></span><button>Deshacer</button></div>
 
 <script src="config.js"></script>
@@ -244,6 +246,9 @@ const why=(r,b)=>{const like=r.books.filter(x=>x.s>=4).map(x=>({x,c:(x.g||[]).fi
  if(like?.c.length)return`Coincide con ${like.x.t} en ${nm(like.c)}.`;
  const t=r.tastes.filter(g=>b.g.includes(g));return t.length?`Va con lo que marcaste: ${nm(t)}.`:!r.books.length&&!r.tastes.length?'Para arrancar. Puntuá un par de libros y esto se ajusta a vos.':'Para salir un poco de lo de siempre.'};
 
+// Dónde conseguirlo. utm_source=queleo le muestra a la librería que la visita vino de acá
+const buy=b=>{const t=b.t.replace(/\(.*?\)/g,'').split(':')[0].trim(),ml=norm(t+' '+b.a).replace(/ +/g,'-');
+ return`<details class="buy"><summary>Conseguilo</summary><a target="_blank" rel="noopener" href="https://puesto40.com/search/?q=${encodeURIComponent(t)}&utm_source=queleo&utm_medium=referral">Buscar en Puesto 40</a><a target="_blank" rel="noopener" href="https://listado.mercadolibre.com.ar/${encodeURIComponent(ml)}">Buscar en Mercado Libre</a></details>`};
 const recs=quick,st=n=>'★'.repeat(n)+'☆'.repeat(5-n),slim=b=>({t:b.t,a:b.a,g:b.g||[],d:b.d||''});
 const key=b=>norm(b.t).slice(0,200)||'libro',isRec=b=>recsDb.find(x=>x.id===uid&&x.clave===key(b));
 let shown=[],starters=[],group=[],panel='';
@@ -260,17 +265,26 @@ function draw(){
  const chips=(o,f)=>Object.entries(o).map(([k,v])=>`<button data-g="${k}" aria-pressed="${f(k)}">${v}</button>`).join('');
  $('tastes').innerHTML=chips(T,k=>R.tastes.includes(k));$('moods').innerHTML=chips(M,k=>mood===k);
  shown=recs(R);
- $('out').innerHTML=shown.map((b,i)=>`<article>${cover(b)}<div><h3>${esc(b.t)}</h3><span>${esc(b.a)}</span><p>${esc(b.d)}</p><p><em>${esc(b.why)}</em></p><div class="row"><button data-w="${i}">Quiero leerlo</button><button data-y="${i}">Ya lo leí</button><button data-n="${i}">No me va</button></div></div></article>`).join('');
- $('want').innerHTML=R.want.map((b,i)=>`<li><span><b>${esc(b.t)}</b><br>${esc(b.a)}</span><button data-done="${i}">Lo terminé</button><button data-out="${i}">Quitar</button></li>`).join('')||'<li>Todavía nada. Guardá alguna recomendación y aparece acá.</li>';
+ $('out').innerHTML=shown.map((b,i)=>`<article>${cover(b)}<div><h3>${esc(b.t)}</h3><span>${esc(b.a)}</span><p>${esc(b.d)}</p><p><em>${esc(b.why)}</em></p><div class="row"><button data-w="${i}">Quiero leerlo</button><button data-y="${i}">Ya lo leí</button><button data-n="${i}">No me va</button></div>${buy(b)}</div></article>`).join('');
+ $('want').innerHTML=R.want.map((b,i)=>`<li><span><b>${esc(b.t)}</b><br>${esc(b.a)}${buy(b)}</span><button data-done="${i}">Lo terminé</button><button data-out="${i}">Quitar</button></li>`).join('')||'<li>Todavía nada. Guardá alguna recomendación y aparece acá.</li>';
  drawFriends(have)}
 function drawFriends(have){
  $('acc').textContent=ready?'@'+nick:'Entrar';$('gate').hidden=ready;$('inv').hidden=!ready;$('club').hidden=!ready;$('frs').hidden=!ready||view!=='amigos';
  if(sb)$('foot').textContent=ready?'Tu estante se guarda en tu cuenta.':'Sin cuenta, tu estante se guarda solo en este dispositivo.';
- if(!ready)return;$('mynick').textContent='@'+nick;
+ if(!ready)return;$('mynick').textContent='@'+nick;if(loaded)notices();
  const m=new Map;recsDb.forEach(x=>{if(!m.has(x.clave))m.set(x.clave,{...fitBook(x.libro),who:[]});m.get(x.clave).who.push(x)});
  group=[...m.values()].sort((p,q)=>q.who.length-p.who.length);$('fe').hidden=group.length>0;
- $('fl').innerHTML=group.map((b,i)=>`<article>${cover(b)}<div><h3>${esc(b.t)}</h3><span>${esc(b.a)}</span>${b.who.map(w=>`<p><b>${w.id===uid?'Vos':'@'+esc(names[w.id]||'alguien')}</b> ${w.estrellas?st(w.estrellas):''}${w.comentario?'<br>'+esc(w.comentario):''}</p>`).join('')}<div class="row">${have.has(norm(b.t))?'':`<button data-w="${i}">Quiero leerlo</button><button data-y="${i}">Ya lo leí</button>`}${b.who.some(w=>w.id===uid)?`<button data-x="${i}">Sacar mi recomendación</button>`:''}</div></div></article>`).join('');
+ $('fl').innerHTML=group.map((b,i)=>`<article>${cover(b)}<div><h3>${esc(b.t)}</h3><span>${esc(b.a)}</span>${b.who.map(w=>`<p><b>${w.id===uid?'Vos':'@'+esc(names[w.id]||'alguien')}</b> ${w.estrellas?st(w.estrellas):''}${w.comentario?'<br>'+esc(w.comentario):''}</p>`).join('')}<div class="row">${have.has(norm(b.t))?'':`<button data-w="${i}">Quiero leerlo</button><button data-y="${i}">Ya lo leí</button>`}${b.who.some(w=>w.id===uid)?`<button data-x="${i}">Sacar mi recomendación</button>`:''}</div>${buy(b)}</div></article>`).join('');
  $('flist').innerHTML=links.map((l,i)=>{const o=l.de===uid?l.para:l.de,inn=!l.aceptada&&l.para===uid;return`<li><span><b>@${esc(names[o]||'alguien')}</b>${l.aceptada?'':inn?' quiere ser tu amigo':' todavía no aceptó'}</span>${inn?`<button class="main" data-ok="${i}">Aceptar</button>`:''}<button data-no="${i}">${l.aceptada?'Quitar':inn?'Rechazar':'Cancelar'}</button></li>`}).join('')||'<li>Todavía no sumaste a nadie.</li>'}
+// Avisos: qué ya vio esta persona en este dispositivo (amigos aceptados y última recomendación)
+let news=[];const other=l=>l.de===uid?l.para:l.de;
+const notices=()=>{const K='queleo-visto-'+uid,ok=links.filter(l=>l.aceptada).map(other),at=recsDb.filter(x=>x.id!==uid).reduce((m,x)=>x.creado>m?x.creado:m,'');let v=null;try{v=JSON.parse(localStorage.getItem(K))}catch{}
+ const mark=()=>{try{localStorage.setItem(K,JSON.stringify({ok,at:at>(v?.at||'')?at:v?.at||''}))}catch{}};if(!v){v={ok,at};mark()}
+ const ask=links.filter(l=>!l.aceptada&&l.para===uid),fresh=[...links.filter(l=>l.aceptada&&l.de===uid&&!v.ok.includes(other(l))).map(l=>({id:'a'+other(l),who:other(l),txt:'aceptó tu pedido. ¡Ya son amigos!'})),
+  ...recsDb.filter(x=>x.id!==uid&&x.creado>v.at).map(x=>({id:'r'+x.id+x.clave,who:x.id,txt:'te recomienda '+fitBook(x.libro).t}))];
+ const here=view==='amigos'&&!document.hidden;if(here){news=[...fresh.filter(f=>!news.some(n=>n.id===f.id)),...news];if(fresh.length)mark()}else news=[];
+ const n=ask.length+(here?0:fresh.length);$('tabs').lastElementChild.innerHTML='Con amigos'+(n?`<span class="n" aria-label="${n} avisos">${n}</span>`:'');document.title=(n?`(${n}) `:'')+'Qué leo ahora';
+ const rows=[...ask.map(l=>({who:l.de,txt:'quiere ser tu amigo. Respondele acá abajo.'})),...news];$('nw').hidden=!rows.length;$('news').innerHTML=rows.map(x=>`<li><span><b>@${esc(names[x.who]||'alguien')}</b> ${esc(x.txt)}</span></li>`).join('')};
 const fitBook=b=>({t:String(b?.t||'Sin título').slice(0,200),a:String(b?.a||''),g:Array.isArray(b?.g)?b.g.filter(g=>typeof g==='string'):[],d:String(b?.d||'')});
 
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
@@ -306,8 +320,9 @@ document.addEventListener('error',e=>{if(e.target.matches?.('.cover img'))e.targ
 
 // ---- Amigos ----
 const oops=()=>toast('No salió. Revisá tu conexión y probá de nuevo.');
-async function loadFriends(){const me=uid;try{const[a,b,c]=await Promise.all([sb.from('recomendados').select('*').order('creado',{ascending:false}).limit(300),sb.from('amistades').select('*'),sb.from('perfiles').select('id,usuario')]);
- if(uid!==me)return;if(a.error||b.error||c.error)return oops();recsDb=a.data;links=b.data;names=Object.fromEntries(c.data.map(p=>[p.id,p.usuario]));draw()}catch{oops()}}
+let loaded=false;
+async function loadFriends(quiet){const me=uid,bad=()=>quiet||oops();try{const[a,b,c]=await Promise.all([sb.from('recomendados').select('*').order('creado',{ascending:false}).limit(300),sb.from('amistades').select('*'),sb.from('perfiles').select('id,usuario')]);
+ if(uid!==me)return;if(a.error||b.error||c.error)return bad();loaded=true;recsDb=a.data;links=b.data.sort((p,q)=>p.aceptada-q.aceptada);names=Object.fromEntries(c.data.map(p=>[p.id,p.usuario]));draw()}catch{bad()}}
 const act=async(q,m)=>{try{const{error}=await q;if(error)return oops();if(m)toast(m);await loadFriends()}catch{oops()}};
 $('rf').onsubmit=e=>{e.preventDefault();const b=R.books[sel];if(b)act(sb.from('recomendados').upsert({id:uid,clave:key(b),libro:slim(b),estrellas:b.s||0,comentario:$('rnote').value.trim()}),'Ya está en el club de lectura')};
 on('fl',d=>{const b=group[d.w??d.y??d.x];if(d.w)wantIt(b);else if(d.y)addBook(b);else act(sb.from('recomendados').delete().eq('id',uid).eq('clave',b.who[0].clave),'Recomendación quitada')});
@@ -326,17 +341,21 @@ $('share').onclick=async()=>{const url=location.origin+location.pathname+'#amigo
  try{await navigator.clipboard.writeText(text+': '+url);toast('Link copiado. Pegalo en WhatsApp o donde quieras')}catch{toast('Copiá este link: '+url)}};
 
 // ---- Cuentas ----
-let mode='in',session=null;
-const MODES={in:['Entrar','Entrar','No tengo cuenta: crear una'],up:['Crear cuenta','Crear mi cuenta','Ya tengo cuenta: entrar'],nick:['Elegí tu nombre','Guardar',''],me:['Tu cuenta','','']};
-const show=m=>{mode=m;const[t,g,s]=MODES[m];$('dt').textContent=m==='me'?'@'+nick:t;$('lgo').textContent=g;$('sw').textContent=s;$('sw').hidden=!s;$('lf').hidden=m==='me';$('ub').hidden=m!=='me';$('nb').hidden=m==='in';$('cb').hidden=m==='nick';$('pn').hidden=m!=='up';$('lm').textContent='';$('pw').autocomplete=m==='up'?'new-password':'current-password';$('kill').textContent='Borrar mi cuenta';delete $('kill').dataset.sure;if(!$('dlg').open)$('dlg').showModal()};
-$('acc').onclick=$('ggo').onclick=()=>show(ready?'me':session?'nick':'in');$('sw').onclick=()=>show(mode==='in'?'up':'in');$('dx').onclick=()=>$('dlg').close();
-const say=e=>{const c=e?.code||'',m=e?.message||'';return c==='invalid_credentials'?'El mail o la contraseña no coinciden.':c==='user_already_exists'||c==='email_exists'?'Ese mail ya tiene cuenta. Probá entrar.':c==='weak_password'?'Esa contraseña es muy fácil. Probá una más larga.':c==='email_not_confirmed'||c==='email_address_not_authorized'?'Falta apagar la confirmación por mail en Supabase.':/rate_limit/.test(c)?'Muchos intentos seguidos. Esperá un rato.':c==='email_address_invalid'||c==='validation_failed'?'Revisá el mail.':/fetch/i.test(m)?'No pude conectarme. Probá de nuevo.':'No salió. Probá de nuevo.'};
+let mode='in',session=null,recovering=false;
+const MODES={in:['Entrar','Entrar','No tengo cuenta: crear una'],up:['Crear cuenta','Crear mi cuenta','Ya tengo cuenta: entrar'],nick:['Elegí tu nombre','Guardar',''],forgot:['Recuperar contraseña','Mandame el link','Volver a entrar'],pass:['Elegí una contraseña nueva','Guardar contraseña',''],me:['Tu cuenta','','']};
+const show=m=>{mode=m;const[t,g,s]=MODES[m];$('dt').textContent=m==='me'?'@'+nick:t;$('lgo').textContent=g;$('sw').textContent=s;$('sw').hidden=!s;$('lf').hidden=m==='me';$('ub').hidden=m!=='me';$('nb').hidden=!['up','nick'].includes(m);$('mb').hidden=['nick','pass'].includes(m);$('pb').hidden=['nick','forgot'].includes(m);$('pn').hidden=m!=='up';$('fg').hidden=m!=='in';$('pl').textContent=m==='pass'?'Contraseña nueva':'Contraseña';$('lm').style.color='';$('lm').textContent='';$('pw').autocomplete=m==='up'||m==='pass'?'new-password':'current-password';$('kill').textContent='Borrar mi cuenta';delete $('kill').dataset.sure;if(!$('dlg').open)$('dlg').showModal()};
+$('acc').onclick=$('ggo').onclick=()=>show(ready?'me':recovering?'pass':session?'nick':'in');$('fg').onclick=()=>show('forgot');$('sw').onclick=()=>show(mode==='in'?'up':'in');$('dx').onclick=()=>$('dlg').close();
+const say=e=>{const c=e?.code||'',m=e?.message||'';return c==='invalid_credentials'?'El mail o la contraseña no coinciden.':c==='user_already_exists'||c==='email_exists'?'Ese mail ya tiene cuenta. Probá entrar.':c==='same_password'?'Esa es la que ya tenías. Elegí otra.':c==='weak_password'?'Esa contraseña es muy fácil. Probá una más larga.':c==='email_not_confirmed'||c==='email_address_not_authorized'?'Falta apagar la confirmación por mail en Supabase.':/rate_limit/.test(c)?'Muchos intentos seguidos. Esperá un rato.':c==='email_address_invalid'||c==='validation_failed'?'Revisá el mail.':/fetch/i.test(m)?'No pude conectarme. Probá de nuevo.':'No salió. Probá de nuevo.'};
 const setNick=async n=>{const{error}=await sb.from('perfiles').insert({id:session.user.id,usuario:n});return!error||(error.code==='23505'?'Ese nombre ya está usado. Elegí otro.':'No pude guardar el nombre. Probá de nuevo.')};
 $('lf').onsubmit=async e=>{e.preventDefault();const n=$('nick').value.trim().toLowerCase().replace(/^@/,''),email=$('mail').value.trim(),password=$('pw').value,b=$('lgo');
- if(mode!=='in'&&!/^[a-z0-9_]{3,20}$/.test(n))return $('lm').textContent='El nombre lleva de 3 a 20 letras sin acento, números o guion bajo.';
- if(mode!=='nick'&&(!email||!password))return $('lm').textContent='Completá el mail y la contraseña.';
+ if((mode==='up'||mode==='nick')&&!/^[a-z0-9_]{3,20}$/.test(n))return $('lm').textContent='El nombre lleva de 3 a 20 letras sin acento, números o guion bajo.';
+ if((mode==='in'||mode==='up')&&(!email||!password))return $('lm').textContent='Completá el mail y la contraseña.';
  b.disabled=true;$('lm').textContent='';
- try{if(mode!=='nick'){const{data,error}=await(mode==='in'?sb.auth.signInWithPassword({email,password}):sb.auth.signUp({email,password}));if(error)return $('lm').textContent=say(error);
+ try{if(mode==='forgot'){if(!email){$('lm').textContent='Escribí tu mail.';return}const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+   if(error)return $('lm').textContent=/rate_limit/.test(error.code||'')?say(error):error.code==='email_address_not_authorized'?'Falta configurar el correo en Supabase.':'No pude mandar el mail. Probá más tarde.';
+   $('lm').style.color='var(--ink)';return $('lm').textContent='Listo. Si ese mail tiene cuenta, en unos minutos te llega un link. Mirá también en spam.'}
+  if(mode==='pass'){if(password.length<8)return $('lm').textContent='Usá al menos 8 caracteres.';const{error}=await sb.auth.updateUser({password});if(error)return $('lm').textContent=say(error);$('pw').value='';recovering=false;await enter();return toast('Contraseña cambiada')}
+  if(mode!=='nick'){const{data,error}=await(mode==='in'?sb.auth.signInWithPassword({email,password}):sb.auth.signUp({email,password}));if(error)return $('lm').textContent=say(error);
    if(!data.session)return $('lm').textContent='Te mandamos un mail para confirmar la cuenta. Después volvé y entrá.';session=data.session;$('pw').value=''}
   if(mode!=='in'){const ok=await setNick(n);if(ok!==true){show('nick');return $('lm').textContent=ok}}
   await enter()}catch(e){$('lm').textContent=say(e)}finally{b.disabled=false}};
@@ -348,7 +367,7 @@ async function enter(){const id=session.user.id,p=await sb.from('perfiles').sele
  // La copia local se suma si no era de nadie o si es mía y quedó sin subir; si es de otra cuenta, se descarta
  if(!owner||(owner===id&&pend)){if(far)R=merge(R,far);pend=true}else{R=far||blank();pend=!far}
  owner=uid=id;nick=p.data.usuario;ready=true;sel=null;local();draw();push();loadFriends();if($('dlg').open)$('dlg').close();useInvite()}
-const leave=()=>{ready=false;session=null;uid=owner=nick='';recsDb=links=[];names={};R=blank();pend=false;sel=null;local();draw();if($('dlg').open)$('dlg').close()};
+const leave=()=>{ready=loaded=false;news=[];document.title='Qué leo ahora';$('tabs').lastElementChild.textContent='Con amigos';session=null;uid=owner=nick='';recsDb=links=[];names={};R=blank();pend=false;sel=null;local();draw();if($('dlg').open)$('dlg').close()};
 $('out1').onclick=async()=>{clearTimeout(timer);await push();if(pend)return toast('Hay cambios sin guardar. Revisá tu conexión antes de cerrar sesión.');await sb.auth.signOut({scope:'local'});leave()};
 $('kill').onclick=async()=>{const k=$('kill');if(!k.dataset.sure){k.dataset.sure=1;return k.textContent='¿Seguro? Se borra todo y no se recupera'}
  const{error}=await sb.rpc('borrar_mi_cuenta');if(error)return oops();await sb.auth.signOut({scope:'local'}).catch(()=>{});leave();toast('Tu cuenta y tus datos se borraron')};
@@ -356,9 +375,10 @@ readInvite();draw();
 addEventListener('hashchange',()=>{readInvite();if(ready)useInvite();else draw()});
 const cfg=window.QUELEO||{};
 if(/^https:\/\//.test(cfg.url||'')&&cfg.clave&&!/^sb_secret_/.test(cfg.clave)){$('acc').hidden=false;$('ggo').disabled=true;const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js';s.integrity='sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7';s.crossOrigin='anonymous';
- s.onload=async()=>{try{sb=supabase.createClient(cfg.url.trim().replace(/\/(rest\/v1\/?)?$/,''),cfg.clave.trim());$('ggo').disabled=false;const{data}=await sb.auth.getSession();session=data.session;if(session)await enter();else draw()}catch{oops()}};
+ s.onload=async()=>{try{const h=location.hash,back=/type=recovery/.test(h),old=/error_code=|error=/.test(h);if(old)history.replaceState(null,'',location.pathname+location.search);sb=supabase.createClient(cfg.url.trim().replace(/\/(rest\/v1\/?)?$/,''),cfg.clave.trim());$('ggo').disabled=false;const{data}=await sb.auth.getSession();session=data.session;if(back&&session){recovering=true;show('pass')}else if(session)await enter();else draw();if(old||(back&&!session)){show('forgot');$('lm').textContent='Ese link venció o ya se usó. Pedí uno nuevo.'}}catch{oops()}};
  s.onerror=()=>oops();document.head.append(s)}
 else{$('ggo').hidden=true;$('gmsg').textContent='Las cuentas todavía no están conectadas. Pronto vas a poder compartir recomendaciones con amigos.'}
-document.addEventListener('visibilitychange',()=>{if(ready&&!document.hidden&&view==='amigos')loadFriends()});
+document.addEventListener('visibilitychange',()=>{if(ready&&!document.hidden)loadFriends(true)});
+setInterval(()=>{if(ready&&!document.hidden&&!$('dlg').open&&document.activeElement?.tagName!=='INPUT')loadFriends(true)},60000);
 }
 </script></body></html>
