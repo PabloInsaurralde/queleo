@@ -1,0 +1,15 @@
+{
+  "name": "¿Qué leo ahora?",
+  "short_name": "Qué leo",
+  "description": "Guardá lo que leés, descubrí qué leer después y compartilo con amigos.",
+  "lang": "es-AR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#123A2C",
+  "theme_color": "#0D2A20",
+  "icons": [
+    { "src": "icono.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icono.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
