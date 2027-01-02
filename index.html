@@ -67,7 +67,7 @@ input[type=text],input[type=email],input[type=password]{width:100%;min-height:48
 <div class="plank"></div></div>
 <div class="riser"></div>
 </header>
-<section class="band" id="edit" hidden aria-label="Puntuar libro"><div class="in"><div><h3 id="et"></h3><span id="ea"></span></div><span class="stars" id="es"></span><div class="row"><button class="main" id="enow">Lo estoy leyendo</button><label class="note" for="efin" style="align-self:center">Lo terminé el</label><input type="date" id="efin" style="min-height:44px;border:1px solid var(--line);border-radius:3px;background:#fff;padding:4px 10px"><button id="eph">Foto de la tapa</button><button id="eshare">Compartir</button><button id="edel">Sacar del estante</button></div>
+<section class="band" id="edit" hidden aria-label="Puntuar libro"><div class="in"><div><h3 id="et"></h3><span id="ea"></span></div><span class="stars" id="es"></span><div class="row"><button class="main" id="enow">Lo estoy leyendo</button><label class="note" for="efin" style="align-self:center">Lo terminé el</label><input type="date" id="efin" style="min-height:44px;border:1px solid var(--line);border-radius:3px;background:#fff;padding:4px 10px"><button id="eph">Foto de la tapa</button><button id="elo">Foto del lomo</button><button id="eshare">Compartir</button><button id="edel">Sacar del estante</button></div>
 <form id="rf" hidden><label for="rnote" class="note">¿Por qué lo recomendás? (opcional)</label><input type="text" id="rnote" maxlength="300" placeholder="No lo pude soltar"><button class="main" id="rgo">Recomendar a mis amigos</button></form></div></section>
 
 <style>
@@ -108,7 +108,7 @@ article p{margin:8px 0}article .row{margin-top:12px}article em{color:var(--wine)
 </style>
 <section class="band add" data-v="mio"><div class="in">
 <div><h2>Sumá un libro</h2><div class="row chips" id="addas" role="group" aria-label="Dónde guardarlo" style="margin:0 0 12px"><button data-g="read" aria-pressed="true">Ya lo leí</button><button data-g="now" aria-pressed="false">Lo estoy leyendo</button><button data-g="want" aria-pressed="false">Quiero leerlo</button></div><label for="q" class="note">Título o autor</label><input type="text" id="q" autocomplete="off" placeholder="Rayuela, Agatha Christie…"><div id="sug"></div><p class="note" id="pmsg" role="status"></p>
-<div class="row" style="margin-top:12px"><button type="button" id="phb">Foto de la tapa</button><button type="button" id="mnb">Cargarlo a mano</button></div><input type="file" id="phf" accept="image/*" hidden>
+<div class="row" style="margin-top:12px"><button type="button" id="scb">Escanear código</button><button type="button" id="phb">Foto de la tapa</button><button type="button" id="mnb">Cargarlo a mano</button></div><input type="file" id="phf" accept="image/*" hidden>
 <form id="mf" hidden><div class="mfr"><img id="mi" alt="Tapa del libro" hidden><div><label for="mt">Título</label><input type="text" id="mt" maxlength="120" autocomplete="off"><label for="ma">Autor</label><input type="text" id="ma" maxlength="100" autocomplete="off"><button type="button" class="link" id="mswap">Intercambiar título y autor</button></div></div>
 <label for="mg">Género, para recomendarte mejor</label><select id="mg"></select><p class="note" id="ms" role="status"></p><div class="row"><button id="mgo">Agregar</button><button type="button" id="mx">Cancelar</button></div></form></div>
 <div><h2>Tus gustos</h2><div class="row chips" id="tastes"></div></div></div></section>
@@ -125,6 +125,11 @@ article p{margin:8px 0}article .row{margin-top:12px}article em{color:var(--wine)
 <style>
 .n{display:inline-block;min-width:24px;margin-left:8px;padding:0 6px;border-radius:12px;background:var(--wine);color:#fff3dc;font-size:16px;line-height:24px;text-align:center}
 dialog{border:0;padding:30px 26px;width:min(440px,calc(100vw - 24px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px #000a,inset 0 0 0 7px var(--card),inset 0 0 0 8px var(--line)}dialog::backdrop{background:#0b241bcc}
+#lomo .row .main{margin-top:0}#lomo,#scan{max-height:calc(100dvh - 20px);overflow:auto}#lwrap{position:relative;margin:14px auto 0;touch-action:none;user-select:none;-webkit-user-select:none;width:fit-content}#lwrap canvas{display:block;max-width:100%}#lwrap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#lwrap button{position:absolute;width:48px;height:48px;min-height:0;margin:-24px 0 0 -24px;padding:0;border:0;background:radial-gradient(circle,#0000 5px,#fff 6px 10px,#7a1f2b 11px 13px,#0000 14px);cursor:grab;touch-action:none}#lwrap button:focus-visible{outline:3px solid #7a1f2b}
+#lz{position:absolute!important;top:6px;width:96px;height:96px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 10px #000a;pointer-events:none}
+#svid{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#111;border-radius:3px}.sbox{position:relative;margin-top:14px}.sbox:after{content:"";position:absolute;inset:28% 12%;border:3px solid #e2ba62;border-radius:6px;pointer-events:none}
+.sp i.foto{padding:0;border:0;background-size:100% 100%;justify-content:flex-end;align-items:center}.sp i.foto small{background:#000a;color:#fff;border-radius:3px;padding:1px 3px;margin-bottom:5px;font-size:12px}
 dialog form{display:grid;gap:6px;margin-top:14px}dialog .main{margin-top:12px}dialog label{margin-top:6px}
 #toast{position:fixed;bottom:16px;left:16px;right:16px;max-width:460px;margin:auto;background:var(--ink);color:var(--paper);border-radius:3px;padding:8px 8px 8px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:5}#toast button{border:0;text-decoration:underline}
 </style>
@@ -137,6 +142,10 @@ dialog form{display:grid;gap:6px;margin-top:14px}dialog .main{margin-top:12px}di
 <dialog id="done" aria-labelledby="dh"><h2 id="dh"></h2><div id="dstar"><p style="margin-top:10px">¿Cuántas estrellas le das?</p><span class="stars" id="ds"></span></div>
 <img id="shot" alt="Imagen para compartir"><div class="row" style="justify-content:center"><button class="main" id="dshare">Compartir</button><button id="ddown">Descargar imagen</button><button id="drec">Recomendar a mis amigos</button></div>
 <p style="text-align:center;margin-top:14px"><button class="link" id="dclose">Listo</button></p></dialog>
+<dialog id="lomo" aria-labelledby="lh"><h2 id="lh">Foto del lomo</h2><p style="margin-top:8px">Llevá los cuatro puntos a las esquinas del lomo.</p><div id="lwrap"><canvas id="lc"></canvas><svg aria-hidden="true"><polygon fill="#e2ba6233" stroke="#e2ba62" stroke-width="2"/></svg><button type="button" aria-label="Esquina de arriba a la izquierda"></button><button type="button" aria-label="Esquina de arriba a la derecha"></button><button type="button" aria-label="Esquina de abajo a la derecha"></button><button type="button" aria-label="Esquina de abajo a la izquierda"></button><canvas id="lz" width="192" height="192" hidden></canvas></div>
+<div class="row" style="margin-top:14px"><button class="main" id="lok">Ponerlo en mi estante</button><button id="lrot">Girar</button><button id="lotra">Otra foto</button></div><div class="row" style="margin-top:10px"><button class="link" id="lno" type="button">Volver al lomo dibujado</button><button class="link" id="lx" type="button">Cancelar</button></div></dialog>
+<dialog id="scan" aria-labelledby="sh"><h2 id="sh">Escanear código</h2><p style="margin-top:8px">Apuntá al código de barras de la contratapa.</p><div class="sbox" id="sbox"><video id="svid" playsinline muted></video></div><p class="note" id="sm" role="status" style="margin-top:10px"></p>
+<form id="sf"><label for="isbn">O escribí el ISBN</label><input type="text" id="isbn" inputmode="numeric" autocomplete="off" placeholder="978…"><button class="main">Buscar</button></form><button class="link" id="sx" type="button" style="margin-top:12px">Cancelar</button></dialog>
 <div id="toast" role="status" hidden><span></span><button>Deshacer</button></div>
 
 <script src="config.js"></script>
@@ -490,7 +499,8 @@ const pump=async()=>{if(busy)return;busy=true;for(const[k,b]of queue){queue.dele
   if(covs[k])document.querySelectorAll('.cover').forEach(e=>{if(e.dataset.c===k&&!e.querySelector('img'))e.insertAdjacentHTML('beforeend',pic(covs[k]))})}catch{break}}
  queue.clear();busy=false};
 const look=b=>{const s=norm(b.t);let h=7;for(const c of s)h=(h*31+c.charCodeAt())>>>0;return{h,p:P[h%P.length],g:(b.g||[]).find(x=>D[x])||'aven'}};
-const spine=b=>{const{h,p}=look(b);return`<i style="background:${p[0]};color:${p[1]};border-color:${p[2]};width:${(b.t.length>14?52:40)+h%11}px;height:${(b.t.length>14?172:158)+(h>>4)%20}px"><b class="${b.t.length>26?'two sm':b.t.length>14?'two':''}">${esc(b.t)}</b><small>${b.s?b.s+'★':'☆'}</small></i>`};
+const okLomo=b=>okImg(b.lomo)&&b.lr>.03&&b.lr<.7;
+const spine=b=>{const{h,p}=look(b);if(okLomo(b)){const H=168+(h>>4)%18;return`<i class="foto" style="height:${H}px;width:${Math.max(18,Math.round(H*b.lr))}px;background-image:url(${b.lomo})">${b.s?`<small>${b.s}★</small>`:''}</i>`}return`<i style="background:${p[0]};color:${p[1]};border-color:${p[2]};width:${(b.t.length>14?52:40)+h%11}px;height:${(b.t.length>14?172:158)+(h>>4)%20}px"><b class="${b.t.length>26?'two sm':b.t.length>14?'two':''}">${esc(b.t)}</b><small>${b.s?b.s+'★':'☆'}</small></i>`};
 const cover=b=>{const key=ck(b);if(!(key in covs)&&b.a&&!b.img){queue.set(key,b);setTimeout(pump)}const s=norm(b.t);let h=7;for(const c of s)h=(h*31+c.charCodeAt())>>>0;const p=P[h%P.length],g=(b.g||[]).find(x=>D[x])||'aven',long=b.t.length>26;return`<span class="cover" data-c="${esc(key)}" style="background:${p[0]};color:${p[1]}"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g transform="translate(25 30) scale(.5)">${D[g](p[2])}</g><path d="M0 0h7v150H0z" fill="#0003"/><path d="M11 6h83v138H11zM14 9h77v132H14z" fill="none" stroke="${p[2]}" stroke-width=".9"/></svg><b${long?' style="font-size:14px"':''}>${esc(b.t)}</b><i>${esc(b.a)}</i>${okImg(b.img)?`<img src="${b.img}" alt="">`:covs[key]?pic(covs[key]):''}</span>`};
 
 // Pared de libros viejos al fondo de la vidriera
@@ -538,7 +548,7 @@ const why=(r,b)=>{const like=r.books.filter(x=>x.s>=4).map(x=>({x,c:(x.g||[]).fi
 // Dónde conseguirlo. utm_source=queleo le muestra a la librería que la visita vino de acá
 const buy=b=>{const t=b.t.replace(/\(.*?\)/g,'').split(':')[0].trim(),ml=norm(t+' '+b.a).replace(/ +/g,'-');
  return`<details class="buy"><summary>Conseguilo</summary><a target="_blank" rel="noopener" href="https://puesto40.com/search/?q=${encodeURIComponent(t)}&utm_source=queleo&utm_medium=referral">Buscar en Puesto 40</a><a target="_blank" rel="noopener" href="https://www.buscalibre.com.ar/libros/search/?q=${encodeURIComponent(norm(t+' '+b.a))}">Buscar en Buscalibre</a><a target="_blank" rel="noopener" href="https://listado.mercadolibre.com.ar/${encodeURIComponent(ml)}">Buscar en Mercado Libre</a></details>`};
-const recs=quick,st=n=>'★'.repeat(n)+'☆'.repeat(5-n),okImg=v=>typeof v==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v),slim=b=>({t:b.t,a:b.a,g:b.g||[],d:b.d||'',...(okImg(b.img)?{img:b.img}:{})}),pub=b=>{const{img,...x}=slim(b);return x};
+const recs=quick,st=n=>'★'.repeat(n)+'☆'.repeat(5-n),okImg=v=>typeof v==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v),slim=b=>({t:b.t,a:b.a,g:b.g||[],d:b.d||'',...(okImg(b.img)?{img:b.img}:{}),...(okLomo(b)?{lomo:b.lomo,lr:+b.lr}:{})}),pub=b=>{const{img,lomo,lr,...x}=slim(b);return x};
 const key=b=>norm(b.t).slice(0,200)||'libro',isRec=b=>recsDb.find(x=>x.id===uid&&x.clave===key(b));
 let shown=[],starters=[],group=[],panel='';
 function draw(){
@@ -666,6 +676,8 @@ const genres=(sub,a)=>{const g=SUB.filter(([,x])=>x.test(sub)).map(([g])=>g).sli
 const near=n=>{const ws=n.split(/\s+/).filter(w=>w.length>2&&!/^(los|las|del|una|uno|por|con|que)$/.test(w));
  return C.map(b=>{const x=norm(b.t+' '+b.a);return{b,m:(' '+x+' ').includes(' '+n+' ')?0:(' '+x).includes(' '+n)?.2:x.includes(n)?.4:ws.length?ws.filter(w=>!(' '+x).includes(' '+w)).length+.5:9}}).filter(o=>o.m<1||(ws.length>2&&o.m<2)).sort((p,q)=>p.m-q.m).slice(0,4).map(o=>o.b)};
 const showHits=(msg='')=>{$('sug').innerHTML=hits.map((b,i)=>`<button data-h="${i}">${b.free?`Agregar “${esc(b.t)}” a mano`:`<b>${esc(b.t)}</b>, ${esc(b.a)}`}</button>`).join('');$('pmsg').textContent=msg};
+// Google busca adentro de los libros: solo vale si el título o el autor tienen lo que se escribió (se perdona una palabra de cada tres)
+const fitsQ=(n,b)=>{const x=' '+norm(b.t+' '+b.a),ws=n.split(/\s+/).filter(w=>w.length>2&&!/^(los|las|del|una|uno|por|con|que)$/.test(w)),k=ws.filter(w=>x.includes(' '+w)).length;return ws.length?k>=Math.ceil(ws.length*.66):x.includes(n)};
 function sugg(){const q=$('q').value.trim(),n=norm(q),id=++turn;clearTimeout(wait);
  const own=n.length<2?[]:near(n),free=n.length>=2&&!own.some(b=>norm(b.t)===n)?[{t:q,a:'',g:[],free:1}]:[];
  hits=[...own,...free];if(n.length<3)return showHits();showHits('Buscando más libros…');
@@ -675,7 +687,7 @@ function sugg(){const q=$('q').value.trim(),n=norm(q),id=++turn;clearTimeout(wai
   const lib=async x=>{const r=await fetch(OL+'limit=10&q='+encodeURIComponent(clean+x));if(!r.ok)throw 0;for(const d of(await r.json()).docs||[]){const e=d.editions?.docs?.[0];put(String(e?.title||d.title||''),String(d.author_name?.[0]||''),(d.subject||[]).join(' ; '),e?.cover_i)}};
   let down=0;try{await lib(' language:spa');if(!more.length)await lib('')}catch{down=1}
   if(id!==turn)return;
-  if(more.length<3)try{(await google(q,8)).forEach(b=>put(b.t,b.a,b.sub,b.cov));if(more.length)down=0}catch{}
+  if(more.length<3)try{(await google(q,30)).filter(b=>fitsQ(n,b)).forEach(b=>put(b.t,b.a,b.sub,b.cov));if(more.length)down=0}catch{}
   if(down)msg='El buscador de libros no responde ahora. Probá en un rato o agregalo a mano.';else if(!more.length&&!own.length)msg='No lo encontré. Fijate cómo está escrito el autor, probá solo con el título o agregalo a mano.';
   if(id!==turn)return;hits=[...own,...more.slice(0,6),...free];showHits(msg)},450)}
 
@@ -703,12 +715,13 @@ $('mg').innerHTML='<option value="">Elegir (opcional)</option>'+Object.entries(T
 let mimg='',onPhoto=null,reading=0;
 const openForm=({t='',a='',img=''})=>{mimg=img;$('mt').value=t;$('ma').value=a;$('mg').value='';$('mi').hidden=!img;if(img)$('mi').src=img;$('ms').textContent='';$('mf').hidden=false;$('sug').innerHTML='';$('pmsg').textContent='';$('mf').scrollIntoView({block:'center',behavior:calm()});if(!img)$(t?'ma':'mt').focus({preventScroll:true})};
 const closeForm=()=>{reading++;$('mf').hidden=true;mimg='';$('q').value='';hits=[]};
-const askPhoto=f=>{onPhoto=f;$('phf').click()};
+let onRaw=null;const askPhoto=f=>{onRaw=null;onPhoto=f;$('phf').click()},askRaw=f=>{onPhoto=null;onRaw=f;$('phf').click()};
 const draw2=(im,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);return c};
 const thumb=im=>{const k=Math.min(1,200/im.width,300/im.height);return draw2(im,Math.round(im.width*k),Math.round(im.height*k)).toDataURL('image/jpeg',.62)};
 const fits=v=>JSON.stringify(R).length+v.length<430000||(toast('Ya no entran más fotos en tu estante. Los libros se siguen guardando sin foto.'),false);
 const setImg=(t,v)=>{if(fits(v))change('Tapa puesta',r=>{for(const k of['books','reading'])r[k].forEach(b=>{if(norm(b.t)===norm(t))b.img=v})})};
 $('phf').onchange=async()=>{const f=$('phf').files[0];$('phf').value='';if(!f)return;let im;try{im=await createImageBitmap(f)}catch{return toast('No pude abrir esa foto. Probá con otra.')}
+ if(onRaw){const g=onRaw;onRaw=null;return g(im)}
  const v=thumb(im);if(onPhoto){const g=onPhoto;onPhoto=null;return g(v)}
  openForm({img:v});const id=++reading;$('ms').textContent='Leyendo la tapa… la primera vez puede tardar un poco. Si preferís, escribilo vos.';
  try{const x=await readCover(im);if(id!==reading)return;if(x.t&&!$('mt').value)$('mt').value=x.t;if(x.a&&!$('ma').value)$('ma').value=x.a;$('ms').textContent=x.t?'Esto leí en la tapa. Corregí lo que haga falta.':'No pude leer la tapa. Escribí el título y el autor.'}
@@ -725,12 +738,60 @@ async function readCover(im){const k=Math.min(1,1300/Math.max(im.width,im.height
   if(p&&up(l.x)===up(p.x)&&k>(up(l.x)?.64:.74)&&k<(up(l.x)?1.55:1.35)&&gap<(k>.8&&k<1.25?2.9:1.3)){p.x+=(gap>1.3?(up(p.x)?' Y ':' y '):' ')+l.x;p.y1=l.y1;p.h=Math.min(p.h,h)}else g.push({x:l.x,y0:l.y0,y1:l.y1,h})}
  const big=g.filter(q=>q.x.replace(/[^\p{L}\p{N}]/gu,'').length>1),max=Math.max(0,...big.map(q=>q.h)),title=big.find(q=>q.h>max*.8);if(!title)return{};
  const rest=big.filter(q=>q!==title&&/\p{L}{3}/u.test(q.x)).sort((p,q)=>q.h-p.h);return{t:pretty(title.x).slice(0,120),a:rest[0]?pretty(rest[0].x,1).slice(0,100):''}}
-$('phb').onclick=()=>{onPhoto=null;$('phf').click()};$('mnb').onclick=()=>openForm({t:$('q').value.trim()});$('mx').onclick=closeForm;
+$('phb').onclick=()=>{onPhoto=onRaw=null;$('phf').click()};$('mnb').onclick=()=>openForm({t:$('q').value.trim()});$('mx').onclick=closeForm;
 $('mswap').onclick=()=>{const t=$('mt').value;$('mt').value=$('ma').value;$('ma').value=t};
 $('eph').onclick=()=>{const b=R.books[sel];if(b)askPhoto(v=>setImg(b.t,v))};
 $('mf').onsubmit=e=>{e.preventDefault();const t=$('mt').value.trim(),a=$('ma').value.trim(),g=$('mg').value;if(!t){$('ms').textContent='Falta el título.';return $('mt').focus()}
  const known=find(t),b={t,a,g:g?[g]:known?known.g:genres('',a),d:'',...(mimg&&fits(mimg)?{img:mimg}:{})};closeForm();
  if(addAs==='now')begin(b);else if(addAs==='want'){if(taken(R).has(norm(t)))toast('Ese ya lo tenés guardado');else wantIt(b)}else addBook(b)};
+
+// ---- Foto del lomo: se recorta y endereza en el dispositivo ----
+let lsrc=null,lq=[],lbook='';const LB=[...$('lwrap').querySelectorAll('button')];
+const ldraw=()=>{const c=$('lc');$('lwrap').querySelector('svg').setAttribute('viewBox',`0 0 ${c.width} ${c.height}`);$('lwrap').querySelector('polygon').setAttribute('points',lq.map(p=>p.join()).join(' '));LB.forEach((b,i)=>{b.style.left=lq[i][0]/c.width*100+'%';b.style.top=lq[i][1]/c.height*100+'%'})};
+const lset=(im,rot)=>{const k=Math.min(1,1500/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),c=$('lc'),x=c.getContext('2d',{willReadFrequently:true});
+ c.width=rot?h:w;c.height=rot?w:h;if(rot){x.translate(h,0);x.rotate(Math.PI/2)}x.drawImage(im,0,0,w,h);lsrc=c;
+ const W=c.width,H=c.height,a=Math.min(.14,H/W*.1);lq=[[W*(.5-a),H*.1],[W*(.5+a),H*.1],[W*(.5+a),H*.9],[W*(.5-a),H*.9]];
+ c.style.maxHeight='52dvh';c.style.width='auto';ldraw()};
+const openLomo=im=>{lset(im);const b=[...R.books].find(b=>norm(b.t)===lbook);$('lno').hidden=!b?.lomo;if(!$('lomo').open)$('lomo').showModal()};
+const lmove=(i,x,y)=>{const c=$('lc');lq[i]=[Math.max(0,Math.min(c.width,x)),Math.max(0,Math.min(c.height,y))];ldraw()};
+const lzoom=i=>{const z=$('lz'),x=z.getContext('2d'),[a,b]=lq[i],c=$('lc'),r=c.width/c.clientWidth*22;z.hidden=false;z.style.left=a<c.width/2?'auto':'6px';z.style.right=a<c.width/2?'6px':'auto';x.fillStyle='#222';x.fillRect(0,0,192,192);x.drawImage(c,a-r,b-r,2*r,2*r,0,0,192,192);x.strokeStyle='#e2ba62';x.lineWidth=3;x.beginPath();x.moveTo(96,70);x.lineTo(96,122);x.moveTo(70,96);x.lineTo(122,96);x.stroke()};
+LB.forEach((b,i)=>{let d=null;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);d=[e.clientX,e.clientY,...lq[i]];lzoom(i)};
+ b.onpointermove=e=>{if(!d)return;const k=$('lc').width/$('lc').clientWidth;lmove(i,d[2]+(e.clientX-d[0])*k,d[3]+(e.clientY-d[1])*k);lzoom(i)};b.onpointerup=b.onpointercancel=()=>{d=null;$('lz').hidden=true};
+ b.onkeydown=e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!m)return;e.preventDefault();const k=$('lc').width/$('lc').clientWidth*(e.shiftKey?10:2);lmove(i,lq[i][0]+m[0]*k,lq[i][1]+m[1]*k)}});
+// Endereza el cuadrilátero (perspectiva) a un rectángulo
+const warp=()=>{const[p,q,r,s]=lq,D=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),hh=(D(p,s)+D(q,r))/2,ww=(D(p,q)+D(s,r))/2;if(hh<40||ww<6)return null;
+ const lr=ww/hh;if(lr<.035||lr>.65)return null;const H=340,W=Math.max(12,Math.round(H*lr)),S=lsrc.getContext('2d').getImageData(0,0,lsrc.width,lsrc.height),n=Math.max(1,Math.min(4,Math.round(hh/H)));
+ const dx1=q[0]-r[0],dx2=s[0]-r[0],dx3=p[0]-q[0]+r[0]-s[0],dy1=q[1]-r[1],dy2=s[1]-r[1],dy3=p[1]-q[1]+r[1]-s[1],de=dx1*dy2-dx2*dy1;if(Math.abs(de)<1)return null;
+ const g=(dx3*dy2-dx2*dy3)/de,h=(dx1*dy3-dx3*dy1)/de,a=q[0]-p[0]+g*q[0],b=s[0]-p[0]+h*s[0],d=q[1]-p[1]+g*q[1],e=s[1]-p[1]+h*s[1],c=document.createElement('canvas');c.width=W;c.height=H;const o=c.getContext('2d'),O=o.createImageData(W,H),N=n*n;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){let R0=0,G=0,B=0;for(let j=0;j<n;j++)for(let i=0;i<n;i++){const u=(x+(i+.5)/n)/W,v=(y+(j+.5)/n)/H,z=g*u+h*v+1,X=Math.max(0,Math.min(S.width-1,Math.round((a*u+b*v+p[0])/z-.5))),Y=Math.max(0,Math.min(S.height-1,Math.round((d*u+e*v+p[1])/z-.5))),k=(Y*S.width+X)*4;R0+=S.data[k];G+=S.data[k+1];B+=S.data[k+2]}const k=(y*W+x)*4;O.data[k]=R0/N;O.data[k+1]=G/N;O.data[k+2]=B/N;O.data[k+3]=255}
+ o.putImageData(O,0,0);return{lomo:c.toDataURL('image/jpeg',.72),lr:+lr.toFixed(3)}};
+const lshoot=()=>askRaw(openLomo);
+$('elo').onclick=()=>{const b=R.books[sel];if(b){lbook=norm(b.t);lshoot()}};$('lotra').onclick=lshoot;$('lx').onclick=()=>$('lomo').close();$('lrot').onclick=()=>{const c=document.createElement('canvas');c.width=lsrc.width;c.height=lsrc.height;c.getContext('2d').drawImage(lsrc,0,0);lset(c,1)};
+$('lok').onclick=()=>{const v=warp();if(!v)return toast('Acomodá los puntos sobre el lomo: tiene que quedar alto y finito.');if(!fits(v.lomo))return;$('lomo').close();sel=null;change('Lomo puesto en tu estante',r=>r.books.forEach(b=>{if(norm(b.t)===lbook)Object.assign(b,v)}));$('shelf').scrollIntoView({block:'center',behavior:calm()})};
+$('lno').onclick=()=>{$('lomo').close();change('Volvió el lomo dibujado',r=>r.books.forEach(b=>{if(norm(b.t)===lbook){delete b.lomo;delete b.lr}}))};
+
+// ---- Código de barras ----
+const isbn13=x=>{x=String(x).replace(/[^0-9Xx]/g,'').toUpperCase();if(/^\d{9}[\dX]$/.test(x)){const s=[...x].reduce((t,c,i)=>t+(10-i)*(c==='X'?10:+c),0);if(s%11)return'';x='978'+x.slice(0,9);return x+(10-[...x].reduce((t,c,i)=>t+c*(i%2?3:1),0)%10)%10}
+ return/^97[89]\d{10}$/.test(x)&&[...x].reduce((t,c,i)=>t+c*(i%2?3:1),0)%10===0?x:''};
+let cam=null,stimer,scanning=0,zx=null;
+const getZx=()=>zx||(zx=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';s.integrity='sha384-BzBxP10ZE72aitqj5UMmUsbKFliP/DZqA8Wq+BNNhlIJDGoEd1tpkMYXOg9+n6sB';s.crossOrigin='anonymous';s.onload=()=>ok(ZXing);s.onerror=no;document.head.append(s)}).catch(e=>{zx=null;throw e}));
+const getReader=async()=>{if('BarcodeDetector'in window)try{if((await BarcodeDetector.getSupportedFormats()).includes('ean_13')){const d=new BarcodeDetector({formats:['ean_13']});return async c=>(await d.detect(c)).map(x=>x.rawValue)}}catch{}
+ const Z=await getZx(),rd=new Z.MultiFormatReader;rd.setHints(new Map([[Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13]],[Z.DecodeHintType.TRY_HARDER,true]]));
+ return async c=>{try{return[rd.decodeWithState(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(c)))).getText()]}catch{return[]}}};
+const stopScan=()=>{scanning++;clearTimeout(stimer);cam?.getTracks().forEach(t=>t.stop());cam=null;$('svid').srcObject=null};
+const openScan=async()=>{const id=++scanning;$('isbn').value='';$('sbox').hidden=false;$('sm').textContent='Abriendo la cámara…';if(!$('scan').open)$('scan').showModal();
+ const fail=m=>{if(id!==scanning)return;$('sbox').hidden=true;$('sm').textContent=m+' Podés escribir el número que está arriba o abajo de las barras.'};
+ let st;try{st=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'environment',width:{ideal:1280},height:{ideal:960}}})}catch(e){return fail(e?.name==='NotAllowedError'?'No tengo permiso para usar la cámara.':'No pude abrir la cámara.')}
+ if(id!==scanning)return st.getTracks().forEach(t=>t.stop());cam=st;const v=$('svid');v.srcObject=st;await v.play().catch(()=>{});
+ let read;try{read=await getReader()}catch{stopScan();scanning=id;return fail('No pude cargar el lector.')}if(id!==scanning)return;$('sm').textContent='Buscando el código… Acercalo hasta que se vea nítido.';
+ const c=document.createElement('canvas'),tick=async()=>{if(id!==scanning)return;if(v.videoWidth){const k=Math.min(1,1000/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext('2d',{willReadFrequently:true}).drawImage(v,0,0,c.width,c.height);const n=(await read(c).catch(()=>[])).map(isbn13).find(Boolean);if(id!==scanning)return;if(n){navigator.vibrate?.(60);return byIsbn(n)}}stimer=setTimeout(tick,160)};tick()};
+const byIsbn=async n=>{stopScan();const id=scanning;$('sbox').hidden=true;$('sm').textContent='Leí el '+n+'. Buscando el libro…';let b=null,down=0;
+ try{const r=await fetch(OL+'limit=1&q='+encodeURIComponent('isbn:'+n));if(!r.ok)throw 0;const d=(await r.json()).docs?.[0],e=d?.editions?.docs?.[0];if(d)b={t:String(e?.title||d.title||''),a:String(d.author_name?.[0]||''),sub:(d.subject||[]).join(' ; '),cov:e?.cover_i||0}}catch{down++}
+ if(!b?.t||!b.a||!b.cov)try{const g=(await google('isbn:'+n,1))[0];if(g?.t)b=b?.t?{...b,a:b.a||g.a,cov:b.cov||g.cov}:g}catch{down++}
+ if(id!==scanning||!$('scan').open)return;$('scan').close();
+ if(!b?.t){openForm({});$('ms').textContent=down?'El buscador no respondió. Escribí el título y el autor, o probá en un rato.':'Leí el código, pero ese libro no está en las bases. Escribí el título y el autor y listo.';return}
+ const own=find(b.t);turn++;clearTimeout(wait);hits=[{t:b.t,a:b.a,g:own?.g||genres(b.sub||'',b.a),d:own?.d||'',cov:b.cov}];showHits('¿Es este? Tocalo para agregarlo.');$('sug').scrollIntoView({block:'center',behavior:calm()})};
+$('scb').onclick=openScan;$('sx').onclick=()=>$('scan').close();$('scan').onclose=stopScan;$('sf').onsubmit=e=>{e.preventDefault();const n=isbn13($('isbn').value);if(!n){$('sm').textContent='Ese número no es un ISBN válido. Tiene 13 números y empieza con 978, o 10 en los libros más viejos.';return}byIsbn(n)};
 
 // ---- Amigos ----
 const oops=()=>toast('No salió. Revisá tu conexión y probá de nuevo.');
@@ -793,6 +854,6 @@ if(/^https:\/\//.test(cfg.url||'')&&cfg.clave&&!/^sb_secret_/.test(cfg.clave)){$
  s.onerror=()=>oops();document.head.append(s)}
 else{$('ggo').hidden=true;$('gmsg').textContent='Las cuentas todavía no están conectadas. Pronto vas a poder compartir recomendaciones con amigos.'}
 document.addEventListener('visibilitychange',()=>{if(ready&&!document.hidden)loadFriends(true)});
-setInterval(()=>{if(ready&&!document.hidden&&!$('dlg').open&&!$('done').open&&document.activeElement?.tagName!=='INPUT')loadFriends(true)},60000);
+setInterval(()=>{if(ready&&!document.hidden&&!document.querySelector('dialog[open]')&&document.activeElement?.tagName!=='INPUT')loadFriends(true)},60000);
 }
 </script></body></html>
